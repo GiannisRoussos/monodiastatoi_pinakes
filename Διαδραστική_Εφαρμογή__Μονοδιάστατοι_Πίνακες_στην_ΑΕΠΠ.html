@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Μονοδιάστατοι Πίνακες στην ΑΕΠΠ Γ΄ Λυκείου</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Carbon effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-success: 3px solid var(--tertiary);
+      --indicator-error: 3px solid var(--error);
+      --indicator-info: 3px solid var(--primary);
+      --indicator-warn: 3px solid var(--warning);
+
+      /* Shared semantic tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #755600;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+      --primary-hover: #0353e9;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .label--upper {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+    .display-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Carbon flat layers */
+    .layer {
+      background-color: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background-color: var(--surface-container-high);
+    }
+    .layer--padded {
+      padding: var(--space-lg);
+    }
+
+    /* Section framing */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    /* Masthead & Nav */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      padding-bottom: 0;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .nav-link.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* KPI / Key-figure tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Grid layouts (asymmetric 8+4 / 5+7) */
+    .grid-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .grid-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Carbon notifications / callouts */
+    .callout {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator-info);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout--success {
+      border-left: var(--indicator-success);
+      background-color: var(--positive-container);
+    }
+    .callout--error {
+      border-left: var(--indicator-error);
+      background-color: var(--error-container);
+    }
+    .callout--warn {
+      border-left: var(--indicator-warn);
+      background-color: var(--warning-container);
+    }
+    .callout-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Carbon square corners, 44px min touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-weight: 400;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn--compact {
+      padding: var(--space-sm) var(--space-md);
+      justify-content: center;
+    }
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn--secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--primary);
+      padding-left: var(--space-sm);
+      padding-right: var(--space-sm);
+    }
+    .btn--ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn--danger-outline {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn--danger-outline:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+    .btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Inputs & Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 140px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input-box, .select-box {
+      height: 44px;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .layer .input-box, .layer .select-box {
+      background-color: var(--background);
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-box--mono {
+      font-family: var(--font-label);
+    }
+    .input-box.is-error {
+      border-bottom: 2px solid var(--error);
+      background-color: var(--error-container);
+    }
+    .input-box.is-valid {
+      border-bottom: 2px solid var(--tertiary);
+      background-color: var(--positive-container);
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      height: 44px;
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-width: 130px;
+      height: 44px;
+    }
+
+    /* Tags (only element with --rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag--neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag--success {
+      background-color: var(--positive-container);
+      color: var(--tertiary);
+    }
+    .tag--error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Memory / Array cells visualization */
+    .array-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: stretch;
+    }
+    .array-cell {
+      min-width: 72px;
+      flex: 1 1 72px;
+      max-width: 112px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .array-cell:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .array-cell.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+    }
+    .array-cell.is-compare {
+      background-color: var(--warning-container);
+      border-color: var(--warning);
+      border-bottom: 3px solid var(--warning);
+    }
+    .array-cell.is-found {
+      background-color: var(--positive-container);
+      border-color: var(--tertiary);
+      border-bottom: 3px solid var(--tertiary);
+    }
+    .array-cell__idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .array-cell.is-active .array-cell__idx {
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .array-cell__val {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Code display block (ΓΛΩΣΣΑ) */
+    .code-panel {
+      background-color: var(--background);
+      border: var(--rule);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .code-line {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      padding: 2px var(--space-md) 2px 0;
+      border-left: 3px solid transparent;
+    }
+    .code-line.is-executing {
+      background-color: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .code-ln {
+      text-align: right;
+      padding-right: var(--space-sm);
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+    .code-line.is-executing .code-ln {
+      color: var(--on-primary-container);
+    }
+    .code-text {
+      white-space: pre;
+    }
+    .kw {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Tables (Carbon zebra striping) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .carbon-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+    .carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .carbon-table .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* List separators */
+    .ruled-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ruled-list > li {
+      padding: var(--space-sm) 0;
+    }
+    .ruled-list > li + li {
+      border-top: var(--rule);
+    }
+
+    /* 1000-element overview grid */
+    .matrix-1000-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .matrix-1000-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+    }
+    .swatch--empty { background-color: var(--surface-container-high); }
+    .swatch--filled { background-color: var(--data-1); }
+    .swatch--active { background-color: var(--data-4); }
+
+    /* Container queries for simulator & cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 560px) {
+      .sim-vars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .sim-vars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+    }
+    .sim-var-tile {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sim-var-tile.is-changed {
+      border-bottom: var(--indicator);
+    }
+    .sim-var-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Exercise cards */
+    .exercise-card {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+    }
+    .exercise-card.is-correct {
+      border-left: var(--indicator-success);
+    }
+    .exercise-card.is-incorrect {
+      border-left: var(--indicator-error);
+    }
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-item:hover {
+      background-color: var(--surface-container-high);
+    }
+    .option-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .blank-code-box {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      line-height: 2.2;
+      overflow-x: auto;
+    }
+    .inline-code-input {
+      height: 36px;
+      min-width: 120px;
+      padding: 0 var(--space-sm);
+      border: 0;
+      border-bottom: 2px solid var(--primary);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 var(--space-xs);
+    }
+    .inline-code-input--wide {
+      min-width: 210px;
+    }
+    .inline-code-input--narrow {
+      min-width: 72px;
+      width: 80px;
+    }
+
+    .syntax-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .syntax-item {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .footer-notes {
+      border-top: var(--rule);
+      padding: var(--space-lg) 0 var(--space-2xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .grid-8-4, .grid-5-7 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .btn-row .btn {
+        width: auto;
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <span class="label label--upper">ΑΕΠΠ Γ΄ ΓΕΝΙΚΟΥ ΛΥΚΕΙΟΥ · ΚΕΦΑΛΑΙΟ 3.3 &amp; 9 · ΓΛΩΣΣΑ</span>
+        <h1 class="headline display-title">Μονοδιάστατοι <strong>Πίνακες</strong> και Αλγόριθμοι Επεξεργασίας</h1>
+        <p class="prose-muted">
+          Από τον ορισμό και την οργάνωση στη μνήμη έως την εκτέλεση αλγορίθμων βήμα προς βήμα (συμπεριλαμβανομένης της αρχικοποίησης 1000 θέσεων <code>Α[i] &lt;- i</code>) και κλιμακωτές ασκήσεις εξάσκησης.
+        </p>
+      </div>
+
+      <nav class="nav-strip" aria-label="Ενότητες μαθήματος">
+        <a href="#definition" class="nav-link is-active" onclick="setActiveNav(this)">1. Ορισμός &amp; Ανατομία</a>
+        <a href="#structure" class="nav-link" onclick="setActiveNav(this)">2. Παραδείγματα Δομής</a>
+        <a href="#simulator" class="nav-link" onclick="setActiveNav(this)">3. Προσομοιωτής Εκτέλεσης</a>
+        <a href="#exercises" class="nav-link" onclick="setActiveNav(this)">4. Κλιμακωτές Ασκήσεις</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile is-primary">
+          <span class="label label--upper">ΔΕΙΚΤΟΔΟΤΗΣΗ ΓΛΩΣΣΑΣ</span>
+          <div class="kpi-value">1 .. Ν</div>
+          <p class="kpi-helper">Ο πρώτος δείκτης είναι πάντα το 1 (θετικός ακέραιος).</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label label--upper">ΤΥΠΟΣ ΔΟΜΗΣ</span>
+          <div class="kpi-value">Στατική</div>
+          <p class="kpi-helper">Σταθερό μέγεθος και ομοιογενή στοιχεία ίδιου τύπου.</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label label--upper">ΠΡΟΤΥΠΟ 1000 ΘΕΣΕΩΝ</span>
+          <div class="kpi-value">Α[i] &lt;- i</div>
+          <p class="kpi-helper">Εκτέλεση 1000 εκχωρήσεων με έναν βρόχο ΓΙΑ.</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label label--upper">ΠΡΟΟΔΟΣ ΑΣΚΗΣΕΩΝ</span>
+          <div class="kpi-value" id="kpi-progress-val">0 / 6</div>
+          <p class="kpi-helper" id="kpi-progress-note">Ολοκληρωμένες ασκήσεις (αποθηκεύεται αυτόματα).</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: DEFINITION & ANATOMY -->
+    <section id="definition" class="section-block">
+      <div class="section-head">
+        <h2 class="headline section-title"><strong>1. Ορισμός</strong> &amp; Ανατομία Μονοδιάστατου Πίνακα</h2>
+        <span class="tag">Κεφ. 3.3 &amp; 9.1</span>
+      </div>
+
+      <div class="grid-8-4">
+        <div>
+          <p class="prose">
+            <strong>Μονοδιάστατος πίνακας</strong> είναι μια πεπερασμένη, διατεταγμένη συλλογή δεδομένων του <strong>ίδιου τύπου</strong>, τα οποία αποθηκεύονται σε διαδοχικές θέσεις μνήμης κάτω από ένα <strong>κοινό όνομα</strong>. Κάθε στοιχείο του πίνακα προσδιορίζεται μονοσήμαντα από το όνομα του πίνακα και έναν ακέραιο <strong>δείκτη</strong> μέσα σε αγκύλες, όπως <code class="mono">Α[i]</code>.
+          </p>
+          <ul class="ruled-list">
+            <li><strong>Ομοιογενής δομή:</strong> Όλα τα στοιχεία ανήκουν υποχρεωτικά στον ίδιο τύπο δεδομένων (<code class="mono">ΑΚΕΡΑΙΕΣ</code>, <code class="mono">ΠΡΑΓΜΑΤΙΚΕΣ</code>, <code class="mono">ΧΑΡΑΚΤΗΡΕΣ</code> ή <code class="mono">ΛΟΓΙΚΕΣ</code>).</li>
+            <li><strong>Στατική δομή:</strong> Το πλήθος των θέσεων <code class="mono">Ν</code> καθορίζεται κατά τη δήλωση στο τμήμα <code class="mono">ΜΕΤΑΒΛΗΤΕΣ</code> και δεν μεταβάλλεται κατά την εκτέλεση του προγράμματος.</li>
+            <li><strong>Άμεση (τυχαία) προσπέλαση:</strong> Η πρόσβαση σε οποιοδήποτε στοιχείο <code class="mono">Α[k]</code> γίνεται απευθείας στον ίδιο χρόνο, χωρίς να διατρέξουμε τα προηγούμενα στοιχεία.</li>
+          </ul>
+        </div>
+
+        <aside class="callout">
+          <div class="callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Γιατί χρειάζονται οι πίνακες; (Κεφ. 9.2)
+          </div>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            Αν θέλαμε να αποθηκεύσουμε 1000 βαθμούς ή μετρήσεις με απλές μεταβλητές, θα χρειαζόμασταν 1000 ονόματα (<code class="mono">β1, β2, ..., β1000</code>) και 1000 εντολές ανάγνωσης.
+          </p>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            Επιπλέον, οι πίνακες διατηρούν τα δεδομένα στη μνήμη ώστε να τα επεξεργαστούμε πολλές φορές (π.χ. εύρεση μέσου όρου και στη συνέχεια σύγκριση κάθε τιμής με αυτόν).
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive Anatomy Explorer -->
+      <div class="layer layer--padded" id="anatomy-explorer">
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <h3 class="subhead" style="margin: 0;">Διαδραστικός Εξερευνητής Μνήμης &amp; Ορίων Δείκτη</h3>
+          <span class="label">Κάνε κλικ σε ένα κελί ή δοκίμασε δείκτη εκτός ορίων</span>
+        </div>
+
+        <div class="controls-row" style="margin-bottom: var(--space-lg);">
+          <div class="field-group">
+            <label class="field-label" for="anat-type">Τύπος δεδομένων πίνακα</label>
+            <select id="anat-type" class="select-box" onchange="onAnatomyTypeChange(this.value)">
+              <option value="ΑΚΕΡΑΙΕΣ">ΑΚΕΡΑΙΕΣ</option>
+              <option value="ΠΡΑΓΜΑΤΙΚΕΣ">ΠΡΑΓΜΑΤΙΚΕΣ</option>
+              <option value="ΧΑΡΑΚΤΗΡΕΣ">ΧΑΡΑΚΤΗΡΕΣ</option>
+              <option value="ΛΟΓΙΚΕΣ">ΛΟΓΙΚΕΣ</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="anat-size-slider">Μέγεθος πίνακα Ν (4–10)</label>
+            <div class="range-wrap">
+              <input type="range" id="anat-size-slider" min="4" max="10" value="6" oninput="syncAnatomyFromSlider(this.value)">
+              <input type="number" id="anat-size-num" class="input-box input-box--mono" min="4" max="10" value="6" style="width: 72px;" oninput="syncAnatomyFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="anat-probe-idx">Δοκιμή προσπέλασης δείκτη i</label>
+            <input type="number" id="anat-probe-idx" class="input-box input-box--mono" min="0" max="12" value="3" style="width: 110px;">
+          </div>
+
+          <button type="button" class="btn btn--primary btn--compact" onclick="probeAnatomyIndex()">
+            Προσπέλαση Α[i]
+          </button>
+        </div>
+
+        <div class="grid-5-7">
+          <div>
+            <span class="label" style="margin-bottom: var(--space-xs);">ΔΗΛΩΣΗ ΣΤΗ ΓΛΩΣΣΑ</span>
+            <div class="code-panel" id="anat-code-box"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">ΑΝΑΠΑΡΑΣΤΑΣΗ ΘΕΣΕΩΝ ΜΝΗΜΗΣ (1 .. <span id="anat-n-label">6</span>)</span>
+              <div class="array-strip" id="anat-cells"></div>
+            </div>
+            <div id="anat-status-box" class="callout"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STRUCTURE EXAMPLES & SYNTAX -->
+    <section id="structure" class="section-block">
+      <div class="section-head">
+        <h2 class="headline section-title"><strong>2. Παραδείγματα Δομής</strong> &amp; Κανόνες Δεικτών</h2>
+        <span class="tag">Σύνταξη ΓΛΩΣΣΑΣ</span>
+      </div>
+
+      <p class="prose">
+        Στη ΓΛΩΣΣΑ, ένας μονοδιάστατος πίνακας δηλώνεται στο τμήμα <code class="mono">ΜΕΤΑΒΛΗΤΕΣ</code> γράφοντας το όνομα του πίνακα και το πλήθος των θέσεών του μέσα σε τετράγωνες αγκύλες <code class="mono">[Ν]</code>. Ο πίνακας που ακολουθεί συνοψίζει τέσσερις συνηθισμένες δηλώσεις από σχολικά προβλήματα.
+      </p>
+
+      <div class="table-wrap">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Δήλωση στη ΓΛΩΣΣΑ</th>
+              <th>Τύπος Στοιχείων</th>
+              <th class="num">Πλήθος Θέσεων</th>
+              <th>Επιτρεπτοί Δείκτες</th>
+              <th>Παράδειγμα Στοιχείου &amp; Χρήσης</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">ΑΚΕΡΑΙΕΣ: Α[1000]</td>
+              <td>Ακέραιος</td>
+              <td class="num">1000</td>
+              <td class="mono">1 .. 1000</td>
+              <td><code class="mono">Α[1] &lt;- 1</code>, αποθήκευση 1000 ακεραίων</td>
+            </tr>
+            <tr>
+              <td class="mono">ΠΡΑΓΜΑΤΙΚΕΣ: ΘΕΡΜ[7]</td>
+              <td>Πραγματικός</td>
+              <td class="num">7</td>
+              <td class="mono">1 .. 7</td>
+              <td><code class="mono">ΘΕΡΜ[3] &lt;- 21.5</code>, θερμοκρασίες εβδομάδας</td>
+            </tr>
+            <tr>
+              <td class="mono">ΧΑΡΑΚΤΗΡΕΣ: ΟΝΟΜΑ[30]</td>
+              <td>Χαρακτήρες</td>
+              <td class="num">30</td>
+              <td class="mono">1 .. 30</td>
+              <td><code class="mono">ΟΝΟΜΑ[1] &lt;- 'Ελένη'</code>, κατάλογος τμήματος</td>
+            </tr>
+            <tr>
+              <td class="mono">ΛΟΓΙΚΕΣ: ΕΓΚΥΡΟ[20]</td>
+              <td>Λογικός</td>
+              <td class="num">20</td>
+              <td class="mono">1 .. 20</td>
+              <td><code class="mono">ΕΓΚΥΡΟ[i] &lt;- ΑΛΗΘΗΣ</code>, έλεγχος απαντήσεων</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mini interactive syntax validation -->
+      <div style="display: grid; gap: var(--space-sm);">
+        <h3 class="subhead" style="margin-bottom: 0;">Γρήγορος Έλεγχος Εγκυρότητας Δεικτών</h3>
+        <p class="prose-muted" style="margin-bottom: var(--space-xs);">
+          Δίνεται η δήλωση <code class="mono">ΑΚΕΡΑΙΕΣ: Α[100], i, j</code> με τιμές <code class="mono">i = 5</code> και <code class="mono">j = 12</code>. Κρίνε αν κάθε προσπέλαση είναι έγκυρη ή προκαλεί σφάλμα:
+        </p>
+        <div class="syntax-grid" id="syntax-checks"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SIMULATOR -->
+    <section id="simulator" class="section-block card-wrapper">
+      <div class="section-head">
+        <h2 class="headline section-title"><strong>3. Προσομοιωτής Εκτέλεσης</strong> Αλγορίθμων Πινάκων</h2>
+        <span class="tag">Κεφ. 9.4 · Βήμα-βήμα</span>
+      </div>
+
+      <p class="prose">
+        Επίλεξε έναν από τους κλασικούς αλγορίθμους πινάκων της ΑΕΠΠ — με πρώτο τη δημιουργία και αρχικοποίηση πίνακα 1000 θέσεων (<code class="mono">Α[i] &lt;- i</code>) — και παρακολούθησε ταυτόχρονα την ενεργή γραμμή κώδικα, τις μεταβλητές, τις θέσεις μνήμης και τον πίνακα τιμών.
+      </p>
+
+      <div class="layer layer--padded" style="display: grid; gap: var(--space-lg);">
+        <!-- Preset selector -->
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="label label--upper">ΕΠΙΛΟΓΗ ΑΛΓΟΡΙΘΜΟΥ ΓΛΩΣΣΑΣ</span>
+          <div class="btn-row" id="sim-presets">
+            <button type="button" class="btn btn--secondary btn--compact is-selected" data-preset="init1000" onclick="selectSimPreset('init1000')">
+              1. Αρχικοποίηση 1000 θέσεων (Α[i] &lt;- i)
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" data-preset="initReverse" onclick="selectSimPreset('initReverse')">
+              2. Αντίστροφη καταχώριση (Ν=10)
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" data-preset="sumAvg" onclick="selectSimPreset('sumAvg')">
+              3. Άθροισμα &amp; Μέσος Όρος (Ν=6)
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" data-preset="findMax" onclick="selectSimPreset('findMax')">
+              4. Εύρεση Μεγίστου (Ν=6)
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" data-preset="seqSearch" onclick="selectSimPreset('seqSearch')">
+              5. Σειριακή Αναζήτηση με ΟΣΟ (Ν=8)
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextual custom inputs for Sum/Max or Search -->
+        <div id="sim-custom-inputs" style="display: none;"></div>
+
+        <!-- Transport Controls -->
+        <div class="controls-row" style="border-top: var(--rule); border-bottom: var(--rule); padding: var(--space-md) 0;">
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--compact" id="sim-play-btn" onclick="toggleSimPlay()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Εκτέλεση</span>
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" id="sim-prev-btn" onclick="stepSim(-1)">
+              Προηγούμενο
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" id="sim-next-btn" onclick="stepSim(1)">
+              Επόμενο Βήμα
+            </button>
+            <button type="button" class="btn btn--ghost btn--compact" onclick="resetSim()">
+              Επαναφορά
+            </button>
+          </div>
+
+          <div class="field-group" style="min-width: 150px;">
+            <label class="field-label" for="sim-speed">Ταχύτητα εκτέλεσης</label>
+            <select id="sim-speed" class="select-box" onchange="updateSimSpeed(this.value)">
+              <option value="700">Αργή (700 ms)</option>
+              <option value="260" selected>Κανονική (260 ms)</option>
+              <option value="25">Γρήγορη (25 ms)</option>
+            </select>
+          </div>
+
+          <div id="sim-jump-wrap" class="field-group" style="flex: 1 1 260px;">
+            <label class="field-label" for="sim-step-slider">Άμεση μετάβαση σε βήμα: <span class="mono" id="sim-step-label">0 / 0</span></label>
+            <div class="range-wrap">
+              <input type="range" id="sim-step-slider" min="0" max="10" value="0" style="width: 100%;" oninput="jumpToSimStep(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick jumps for 1000-element preset -->
+        <div id="sim-1000-shortcuts" class="btn-row" style="display: none;">
+          <span class="label" style="margin-right: var(--space-xs);">ΑΛΜΑΤΑ 1000 ΘΕΣΕΩΝ:</span>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="jumpToIteration(1)">i = 1</button>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="jumpToIteration(10)">i = 10</button>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="jumpToIteration(250)">i = 250</button>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="jumpToIteration(500)">i = 500</button>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="jumpToIteration(998)">i = 998</button>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="jumpToIteration(1000)">i = 1000 (Τέλος)</button>
+        </div>
+
+        <!-- Main Simulator Workspace: Code (Left) + Memory & State (Right) -->
+        <div class="grid-5-7">
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">ΚΩΔΙΚΑΣ ΓΛΩΣΣΑΣ</span>
+              <div class="code-panel" id="sim-code"></div>
+            </div>
+            <div class="callout" id="sim-explanation">
+              <div class="callout-title">Κατάσταση Εκτέλεσης</div>
+              <p class="prose-muted" style="margin: 0;" id="sim-explain-text"></p>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <!-- Variable watch -->
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">ΚΑΤΑΣΤΑΣΗ ΜΕΤΑΒΛΗΤΩΝ</span>
+              <div class="sim-vars-grid" id="sim-vars"></div>
+            </div>
+
+            <!-- Array Memory -->
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);" id="sim-array-title">ΘΕΣΕΙΣ ΜΝΗΜΗΣ ΠΙΝΑΚΑ Α</span>
+              <div id="sim-array-view"></div>
+            </div>
+
+            <!-- Output Console (if applicable) -->
+            <div id="sim-output-wrap" style="display: none;">
+              <span class="label" style="margin-bottom: var(--space-xs);">ΕΞΟΔΟΣ ΟΘΟΝΗΣ (ΓΡΑΨΕ)</span>
+              <div class="code-panel" style="padding: var(--space-sm) var(--space-md);" id="sim-output"></div>
+            </div>
+
+            <!-- Trace Table -->
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">ΠΙΝΑΚΑΣ ΤΙΜΩΝ (ΠΡΟΣΦΑΤΑ ΒΗΜΑΤΑ)</span>
+              <div class="table-wrap">
+                <table class="carbon-table" id="sim-trace-table">
+                  <thead id="sim-trace-head"></thead>
+                  <tbody id="sim-trace-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GRADUATED EXERCISES -->
+    <section id="exercises" class="section-block">
+      <div class="section-head">
+        <h2 class="headline section-title"><strong>4. Κλιμακωτές Ασκήσεις</strong> Εξάσκησης</h2>
+        <span class="tag">Βαθμίδες 1 έως 4</span>
+      </div>
+
+      <!-- Progress & Actions Bar -->
+      <div class="layer" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <span class="label label--upper">ΣΥΝΟΛΙΚΗ ΕΠΙΤΥΧΙΑ</span>
+            <div class="subhead" style="margin: 0;" id="ex-summary-heading">0 από 6 ασκήσεις ολοκληρώθηκαν σωστά</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--secondary btn--compact" onclick="exportProgress()">
+              Εξαγωγή Αναφοράς (.txt)
+            </button>
+            <button type="button" class="btn btn--danger-outline btn--compact" id="ex-reset-btn" onclick="resetAllExercises(this)">
+              Επαναφορά Ασκήσεων
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" aria-label="Πρόοδος ασκήσεων">
+          <div class="progress-fill" id="ex-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Exercise 1: Tier 1 Concept -->
+      <article class="exercise-card" id="card-ex1">
+        <div class="exercise-header">
+          <div>
+            <span class="tag tag--neutral">Βαθμίδα 1 · Κατανόηση</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">Άσκηση 1: Ιδιότητες δήλωσης πίνακα στη ΓΛΩΣΣΑ</h3>
+          </div>
+          <span class="tag" id="badge-ex1">Εκκρεμεί</span>
+        </div>
+        <p class="prose" style="margin-bottom: 0;">
+          Δίνεται η δήλωση <code class="mono">ΑΚΕΡΑΙΕΣ: Κ[50]</code> στο τμήμα <code class="mono">ΜΕΤΑΒΛΗΤΕΣ</code>. Ποια από τις παρακάτω προτάσεις είναι <strong>σωστή</strong>;
+        </p>
+        <div class="option-list" id="ex1-options">
+          <label class="option-item">
+            <input type="radio" name="ex1" value="a" onchange="saveEx1Draft(this.value)">
+            <span>Ο πίνακας Κ έχει 51 θέσεις μνήμης, με δείκτες από 0 έως 50.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1" value="b" onchange="saveEx1Draft(this.value)">
+            <span>Ο πίνακας Κ έχει 50 ακέραιες θέσεις μνήμης, με έγκυρους δείκτες από 1 έως 50.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1" value="c" onchange="saveEx1Draft(this.value)">
+            <span>Μπορούμε να αποθηκεύσουμε στον Κ και ακέραιους και πραγματικούς αριθμούς ταυτόχρονα.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1" value="d" onchange="saveEx1Draft(this.value)">
+            <span>Κατά την εκτέλεση μπορούμε να αυξήσουμε το μέγεθος του Κ από 50 σε 60 θέσεις.</span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary btn--compact" onclick="checkEx1()">Έλεγχος Απάντησης</button>
+        </div>
+        <div id="fb-ex1"></div>
+      </article>
+
+      <!-- Exercise 2: Tier 1 Bounds -->
+      <article class="exercise-card" id="card-ex2">
+        <div class="exercise-header">
+          <div>
+            <span class="tag tag--neutral">Βαθμίδα 1 · Δείκτες &amp; Όρια</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">Άσκηση 2: Έγκυρες προσπελάσεις στοιχείων</h3>
+          </div>
+          <span class="tag" id="badge-ex2">Εκκρεμεί</span>
+        </div>
+        <p class="prose" style="margin-bottom: 0;">
+          Έστω <code class="mono">ΠΡΑΓΜΑΤΙΚΕΣ: Τ[12]</code> και ακέραια μεταβλητή <code class="mono">i = 4</code>. Επίλεξε <strong>όλες</strong> τις έγκυρες αναφορές σε στοιχεία του πίνακα:
+        </p>
+        <div class="option-list" id="ex2-options">
+          <label class="option-item">
+            <input type="checkbox" value="1" onchange="saveEx2Draft()">
+            <span class="mono">Τ[1]</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="2" onchange="saveEx2Draft()">
+            <span class="mono">Τ[0]</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="3" onchange="saveEx2Draft()">
+            <span class="mono">Τ[3 * i]</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="4" onchange="saveEx2Draft()">
+            <span class="mono">Τ[i + 9]</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="5" onchange="saveEx2Draft()">
+            <span class="mono">Τ[2.5]</span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary btn--compact" onclick="checkEx2()">Έλεγχος Απάντησης</button>
+        </div>
+        <div id="fb-ex2"></div>
+      </article>
+
+      <!-- Exercise 3: Tier 2 Trace -->
+      <article class="exercise-card" id="card-ex3">
+        <div class="exercise-header">
+          <div>
+            <span class="tag tag--neutral">Βαθμίδα 2 · Ανίχνευση Εκτέλεσης</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">Άσκηση 3: Συμπλήρωσε τον πίνακα μετά την εκτέλεση του βρόχου</h3>
+          </div>
+          <span class="tag" id="badge-ex3">Εκκρεμεί</span>
+        </div>
+        <p class="prose" style="margin-bottom: 0;">
+          Ποιες ακέραιες τιμές θα περιέχουν οι 5 θέσεις του πίνακα <code class="mono">Β</code> μετά την εκτέλεση του παρακάτω τμήματος προγράμματος;
+        </p>
+        <div class="code-panel">
+          <div class="code-line"><span class="code-ln">1</span><span class="code-text">ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ 5</span></div>
+          <div class="code-line"><span class="code-ln">2</span><span class="code-text">  Β[i] &lt;- 2 * i + 1</span></div>
+          <div class="code-line"><span class="code-ln">3</span><span class="code-text">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span></div>
+        </div>
+        <div class="controls-row">
+          <div class="field-group" style="min-width: 90px;">
+            <label class="field-label mono" for="ex3-1">Β[1]</label>
+            <input type="number" id="ex3-1" class="input-box input-box--mono" style="width: 96px;" oninput="saveEx3Draft()">
+          </div>
+          <div class="field-group" style="min-width: 90px;">
+            <label class="field-label mono" for="ex3-2">Β[2]</label>
+            <input type="number" id="ex3-2" class="input-box input-box--mono" style="width: 96px;" oninput="saveEx3Draft()">
+          </div>
+          <div class="field-group" style="min-width: 90px;">
+            <label class="field-label mono" for="ex3-3">Β[3]</label>
+            <input type="number" id="ex3-3" class="input-box input-box--mono" style="width: 96px;" oninput="saveEx3Draft()">
+          </div>
+          <div class="field-group" style="min-width: 90px;">
+            <label class="field-label mono" for="ex3-4">Β[4]</label>
+            <input type="number" id="ex3-4" class="input-box input-box--mono" style="width: 96px;" oninput="saveEx3Draft()">
+          </div>
+          <div class="field-group" style="min-width: 90px;">
+            <label class="field-label mono" for="ex3-5">Β[5]</label>
+            <input type="number" id="ex3-5" class="input-box input-box--mono" style="width: 96px;" oninput="saveEx3Draft()">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary btn--compact" onclick="checkEx3()">Έλεγχος Τιμών</button>
+        </div>
+        <div id="fb-ex3"></div>
+      </article>
+
+      <!-- Exercise 4: Tier 3 Core Problem (1000 elements A[i] <- i) -->
+      <article class="exercise-card" id="card-ex4">
+        <div class="exercise-header">
+          <div>
+            <span class="tag">Βαθμίδα 3 · Σύνθεση Κώδικα (Κεντρική Άσκηση)</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">Άσκηση 4: Δημιουργία και αρχικοποίηση πίνακα 1000 θέσεων με τιμές 1 έως 1000</h3>
+          </div>
+          <span class="tag" id="badge-ex4">Εκκρεμεί</span>
+        </div>
+        <p class="prose" style="margin-bottom: 0;">
+          Συμπλήρωσε τα κενά στον κώδικα της ΓΛΩΣΣΑΣ ώστε να δηλώνεται ένας ακέραιος πίνακας <code class="mono">Α</code> μεγέθους 1000 θέσεων και να αρχικοποιείται με τις τιμές <code class="mono">1, 2, 3, ..., 1000</code> (δηλαδή <code class="mono">Α[i] &lt;- i</code>).
+        </p>
+
+        <div class="blank-code-box">
+          <div>ΠΡΟΓΡΑΜΜΑ Αρχικοποίηση_1000</div>
+          <div>ΜΕΤΑΒΛΗΤΕΣ</div>
+          <div style="padding-left: var(--space-md);">
+            <label for="ex4-type" class="label" style="display: inline; margin-right: var(--space-xs);">Τύπος:</label>
+            <input type="text" id="ex4-type" class="inline-code-input" aria-label="Τύπος μεταβλητών" oninput="saveEx4Draft()"> :
+            <label for="ex4-decl" class="label" style="display: inline; margin-right: var(--space-xs);">Δήλωση:</label>
+            <input type="text" id="ex4-decl" class="inline-code-input" aria-label="Δήλωση πίνακα Α 1000 θέσεων" oninput="saveEx4Draft()"> , i
+          </div>
+          <div>ΑΡΧΗ</div>
+          <div style="padding-left: var(--space-md);">
+            ΓΙΑ i ΑΠΟ
+            <input type="text" id="ex4-start" class="inline-code-input inline-code-input--narrow" aria-label="Αρχική τιμή δείκτη i" oninput="saveEx4Draft()">
+            ΜΕΧΡΙ
+            <input type="text" id="ex4-end" class="inline-code-input inline-code-input--narrow" aria-label="Τελική τιμή δείκτη i" oninput="saveEx4Draft()">
+          </div>
+          <div style="padding-left: var(--space-xl);">
+            <label for="ex4-assign" class="label" style="display: inline; margin-right: var(--space-xs);">Εντολή εκχώρησης:</label>
+            <input type="text" id="ex4-assign" class="inline-code-input inline-code-input--wide" aria-label="Εντολή εκχώρησης Α[i] <- i" oninput="saveEx4Draft()">
+          </div>
+          <div style="padding-left: var(--space-md);">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</div>
+          <div>ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary btn--compact" onclick="checkEx4()">Έλεγχος &amp; Επαλήθευση 1000 θέσεων</button>
+          <button type="button" class="btn btn--secondary btn--compact" onclick="toggleHint('hint-ex4')">Εμφάνιση Υπόδειξης</button>
+          <button type="button" class="btn btn--ghost btn--compact" onclick="load1000InSimulator()">Δοκιμή στον Προσομοιωτή</button>
+        </div>
+        <div id="hint-ex4" class="callout" style="display: none;">
+          <div class="callout-title">Υπόδειξη</div>
+          <p class="prose-muted" style="margin: 0;">
+            Η δήλωση ακέραιου πίνακα 1000 θέσεων γράφεται <code class="mono">ΑΚΕΡΑΙΕΣ: Α[1000], i</code>. Ο βρόχος διατρέχει το <code class="mono">i</code> από <code class="mono">1</code> μέχρι <code class="mono">1000</code>, εκτελώντας <code class="mono">Α[i] &lt;- i</code> (μπορείς να χρησιμοποιήσεις <code class="mono">&lt;-</code> ή <code class="mono">←</code>).
+          </p>
+        </div>
+        <div id="fb-ex4"></div>
+      </article>
+
+      <!-- Exercise 5: Tier 4 Reverse 1000 -->
+      <article class="exercise-card" id="card-ex5">
+        <div class="exercise-header">
+          <div>
+            <span class="tag tag--neutral">Βαθμίδα 4 · Γενίκευση Πίνακα 1000 Θέσεων</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">Άσκηση 5: Αντίστροφη αρχικοποίηση 1000 θέσεων</h3>
+          </div>
+          <span class="tag" id="badge-ex5">Εκκρεμεί</span>
+        </div>
+        <p class="prose" style="margin-bottom: 0;">
+          Έστω το πρόγραμμα που διατρέχει τον πίνακα <code class="mono">Α[1000]</code> με <code class="mono">ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ 1000</code> και εκτελεί την εντολή <code class="mono">Α[i] &lt;- 1001 - i</code>. Ποιες τιμές θα αποθηκευτούν στις παρακάτω θέσεις;
+        </p>
+        <div class="controls-row">
+          <div class="field-group" style="min-width: 120px;">
+            <label class="field-label mono" for="ex5-1">Τιμή του Α[1]</label>
+            <input type="number" id="ex5-1" class="input-box input-box--mono" style="width: 130px;" oninput="saveEx5Draft()">
+          </div>
+          <div class="field-group" style="min-width: 120px;">
+            <label class="field-label mono" for="ex5-500">Τιμή του Α[500]</label>
+            <input type="number" id="ex5-500" class="input-box input-box--mono" style="width: 130px;" oninput="saveEx5Draft()">
+          </div>
+          <div class="field-group" style="min-width: 120px;">
+            <label class="field-label mono" for="ex5-1000">Τιμή του Α[1000]</label>
+            <input type="number" id="ex5-1000" class="input-box input-box--mono" style="width: 130px;" oninput="saveEx5Draft()">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary btn--compact" onclick="checkEx5()">Έλεγχος Απάντησης</button>
+        </div>
+        <div id="fb-ex5"></div>
+      </article>
+
+      <!-- Exercise 6: Tier 4 Debugging -->
+      <article class="exercise-card" id="card-ex6">
+        <div class="exercise-header">
+          <div>
+            <span class="tag tag--neutral">Βαθμίδα 4 · Εκσφαλμάτωση (Κεφ. 13)</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">Άσκηση 6: Εντοπισμός σφαλμάτων σε εύρεση μεγίστου</h3>
+          </div>
+          <span class="tag" id="badge-ex6">Εκκρεμεί</span>
+        </div>
+        <p class="prose" style="margin-bottom: 0;">
+          Ο παρακάτω αλγόριθμος σκοπεύει να βρει τη μέγιστη θερμοκρασία σε έναν πίνακα 100 θέσεων (<code class="mono">ΠΡΑΓΜΑΤΙΚΕΣ: Θ[100]</code>) που μπορεί να περιέχει και <strong>αρνητικές</strong> τιμές. Επίλεξε τα <strong>2 σφάλματα</strong> που υπάρχουν στον κώδικα:
+        </p>
+        <div class="code-panel">
+          <div class="code-line"><span class="code-ln">1</span><span class="code-text">max &lt;- 0</span></div>
+          <div class="code-line"><span class="code-ln">2</span><span class="code-text">ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ 101</span></div>
+          <div class="code-line"><span class="code-ln">3</span><span class="code-text">  ΑΝ Θ[i] &gt; max ΤΟΤΕ</span></div>
+          <div class="code-line"><span class="code-ln">4</span><span class="code-text">    max &lt;- Θ[i]</span></div>
+          <div class="code-line"><span class="code-ln">5</span><span class="code-text">  ΤΕΛΟΣ_ΑΝ</span></div>
+          <div class="code-line"><span class="code-ln">6</span><span class="code-text">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span></div>
+        </div>
+        <div class="option-list" id="ex6-options">
+          <label class="option-item">
+            <input type="checkbox" value="1" onchange="saveEx6Draft()">
+            <span>Γραμμή 1: Το <code>max &lt;- 0</code> αποτυγχάνει αν όλες οι θερμοκρασίες είναι αρνητικές (πρέπει <code>max &lt;- Θ[1]</code>).</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="2" onchange="saveEx6Draft()">
+            <span>Γραμμή 2: Το όριο <code>ΜΕΧΡΙ 101</code> προκαλεί υπέρβαση ορίων πίνακα κατά την εκτέλεση (<code>Θ[101]</code> δεν υπάρχει).</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="3" onchange="saveEx6Draft()">
+            <span>Γραμμή 3: Η σύγκριση <code>Θ[i] &gt; max</code> είναι λάθος και πρέπει να γίνει <code>Θ[i] &lt; max</code>.</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" value="4" onchange="saveEx6Draft()">
+            <span>Γραμμή 4: Δεν επιτρέπεται εκχώρηση στοιχείου πίνακα σε μεταβλητή <code>max</code>.</span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary btn--compact" onclick="checkEx6()">Έλεγχος Σφαλμάτων</button>
+        </div>
+        <div id="fb-ex6"></div>
+      </article>
+    </section>
+
+    <footer class="footer-notes">
+      <div><strong>Τεκμηρίωση &amp; Πηγές:</strong> «Ανάπτυξη Εφαρμογών σε Προγραμματιστικό Περιβάλλον (Γ΄ Γενικού Λυκείου)» — Βιβλίο Μαθητή, Κεφάλαια 3.3 (Πίνακες), 7 &amp; 8 (Βασικά στοιχεία, Επιλογή &amp; Επανάληψη στη ΓΛΩΣΣΑ), 9 (Μονοδιάστατοι πίνακες &amp; τυπικές επεξεργασίες) και 13 (Κατηγορίες λαθών / Εκσφαλμάτωση).</div>
+      <div class="label">Ινστιτούτο Τεχνολογίας Υπολογιστών και Εκδόσεων «Διόφαντος» / Παιδαγωγικό Ινστιτούτο</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      anatomyType: `ΑΚΕΡΑΙΕΣ`,
+      anatomySize: 6,
+      anatomySelectedIdx: 3,
+      activePreset: `init1000`,
+      simStepIdx: 0,
+      customArray: [14, 18, 12, 20, 15, 17],
+      searchKey: 15,
+      exercises: {
+        ex1: { draft: ``, answered: false, correct: false },
+        ex2: { draft: [], answered: false, correct: false },
+        ex3: { draft: [``, ``, ``, ``, ``], answered: false, correct: false },
+        ex4: { draft: [``, ``, ``, ``, ``], answered: false, correct: false },
+        ex5: { draft: [``, ``, ``], answered: false, correct: false },
+        ex6: { draft: [], answered: false, correct: false }
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let simTrace = [];
+    let simTimer = null;
+    let simSpeed = 260;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignore transient storage errors */
+        }
+      }
+    }
+
+    function setActiveNav(el) {
+      const links = document.querySelectorAll(`.nav-link`);
+      links.forEach(function(link) { link.classList.remove(`is-active`); });
+      if (el) el.classList.add(`is-active`);
+    }
+
+    /* =========================================================================
+       SECTION 1: ANATOMY EXPLORER
+       ========================================================================= */
+    const SAMPLE_VALUES = {
+      'ΑΚΕΡΑΙΕΣ': [12, 7, 25, 19, 4, 31, 8, 16, 42, 10],
+      'ΠΡΑΓΜΑΤΙΚΕΣ': [`18.5`, `21.0`, `16.4`, `24.2`, `19.8`, `22.1`, `17.5`, `20.0`, `23.6`, `15.9`],
+      'ΧΑΡΑΚΤΗΡΕΣ': [`'Α'`, `'Β'`, `'Γ'`, `'Δ'`, `'Ε'`, `'Ζ'`, `'Η'`, `'Θ'`, `'Ι'`, `'Κ'`],
+      'ΛΟΓΙΚΕΣ': [`ΑΛΗΘΗΣ`, `ΨΕΥΔΗΣ`, `ΑΛΗΘΗΣ`, `ΑΛΗΘΗΣ`, `ΨΕΥΔΗΣ`, `ΑΛΗΘΗΣ`, `ΨΕΥΔΗΣ`, `ΑΛΗΘΗΣ`, `ΨΕΥΔΗΣ`, `ΑΛΗΘΗΣ`]
+    };
+
+    function onAnatomyTypeChange(val) {
+      appState.anatomyType = val;
+      renderAnatomy(appState.anatomySelectedIdx, false);
+      persistState();
+    }
+
+    function syncAnatomyFromSlider(val) {
+      const n = Math.min(10, Math.max(4, parseInt(val, 10) || 6));
+      const numEl = document.getElementById(`anat-size-num`);
+      if (numEl) numEl.value = n;
+      appState.anatomySize = n;
+      if (appState.anatomySelectedIdx > n) appState.anatomySelectedIdx = n;
+      renderAnatomy(appState.anatomySelectedIdx, false);
+      persistState();
+    }
+
+    function syncAnatomyFromNumber(val) {
+      const n = Math.min(10, Math.max(4, parseInt(val, 10) || 6));
+      const sliderEl = document.getElementById(`anat-size-slider`);
+      if (sliderEl) sliderEl.value = n;
+      appState.anatomySize = n;
+      if (appState.anatomySelectedIdx > n) appState.anatomySelectedIdx = n;
+      renderAnatomy(appState.anatomySelectedIdx, false);
+      persistState();
+    }
+
+    function selectAnatomyCell(idx) {
+      const probeEl = document.getElementById(`anat-probe-idx`);
+      if (probeEl) probeEl.value = idx;
+      appState.anatomySelectedIdx = idx;
+      renderAnatomy(idx, false);
+      persistState();
+    }
+
+    function probeAnatomyIndex() {
+      const probeEl = document.getElementById(`anat-probe-idx`);
+      if (!probeEl) return;
+      const idx = parseInt(probeEl.value, 10);
+      if (isNaN(idx)) {
+        renderAnatomy(NaN, true);
+        return;
+      }
+      if (idx >= 1 && idx <= appState.anatomySize) {
+        appState.anatomySelectedIdx = idx;
+      }
+      renderAnatomy(idx, true);
+      persistState();
+    }
+
+    function renderAnatomy(probeIdx, isExplicitProbe) {
+      const type = appState.anatomyType;
+      const n = appState.anatomySize;
+      const vals = SAMPLE_VALUES[type] || SAMPLE_VALUES['ΑΚΕΡΑΙΕΣ'];
+
+      const nLabel = document.getElementById(`anat-n-label`);
+      if (nLabel) nLabel.textContent = String(n);
+
+      const codeBox = document.getElementById(`anat-code-box`);
+      if (codeBox) {
+        const displayIdx = (!isNaN(probeIdx) && probeIdx >= 1 && probeIdx <= n) ? probeIdx : 1;
+        codeBox.innerHTML =
+          `<div class="code-line"><span class="code-ln">1</span><span class="code-text"><span class="kw">ΠΡΟΓΡΑΜΜΑ</span> Εξερεύνηση</span></div>` +
+          `<div class="code-line"><span class="code-ln">2</span><span class="code-text"><span class="kw">ΜΕΤΑΒΛΗΤΕΣ</span></span></div>` +
+          `<div class="code-line is-executing"><span class="code-ln">3</span><span class="code-text">  ${type}: Α[${n}]</span></div>` +
+          `<div class="code-line"><span class="code-ln">4</span><span class="code-text"><span class="kw">ΑΡΧΗ</span></span></div>` +
+          `<div class="code-line"><span class="code-ln">5</span><span class="code-text">  <span class="kw">ΓΡΑΨΕ</span> Α[${displayIdx}]</span></div>` +
+          `<div class="code-line"><span class="code-ln">6</span><span class="code-text"><span class="kw">ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</span></span></div>`;
+      }
+
+      const cellsEl = document.getElementById(`anat-cells`);
+      if (cellsEl) {
+        let html = ``;
+        for (let i = 1; i <= n; i++) {
+          const activeClass = (i === probeIdx) ? ` is-active` : ``;
+          html += `<button type="button" class="array-cell${activeClass}" onclick="selectAnatomyCell(${i})">` +
+                  `<span class="array-cell__idx">Α[${i}]</span>` +
+                  `<span class="array-cell__val">${vals[i - 1]}</span>` +
+                  `</button>`;
+        }
+        cellsEl.innerHTML = html;
+      }
+
+      const statusBox = document.getElementById(`anat-status-box`);
+      if (statusBox) {
+        if (isNaN(probeIdx) || probeIdx < 1 || probeIdx > n) {
+          statusBox.className = `callout callout--error`;
+          const shownIdx = isNaN(probeIdx) ? `μη έγκυρος` : probeIdx;
+          statusBox.innerHTML =
+            `<div class="callout-title">Σφάλμα χρόνου εκτέλεσης (Run-time Error)</div>` +
+            `<p class="prose-muted" style="margin: 0;">Ο δείκτης <code class="mono">i = ${shownIdx}</code> είναι εκτός των επιτρεπτών ορίων <code class="mono">[1 .. ${n}]</code> του πίνακα <code class="mono">Α</code> στη ΓΛΩΣΣΑ.</p>`;
+        } else {
+          const val = vals[probeIdx - 1];
+          statusBox.className = isExplicitProbe ? `callout callout--success` : `callout`;
+          statusBox.innerHTML =
+            `<div class="callout-title">Έγκυρη προσπέλαση: <code class="mono">Α[${probeIdx}]</code></div>` +
+            `<p class="prose-muted" style="margin: 0;">Θέση <code class="mono">${probeIdx}</code> από <code class="mono">${n}</code> · Τιμή κελιού: <code class="mono"><strong>${val}</strong></code> · Τύπος: <code class="mono">${type}</code>.</p>`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       SECTION 2: SYNTAX CHECKER
+       ========================================================================= */
+    const SYNTAX_ITEMS = [
+      { id: 1, expr: `Α[5]`, valid: true, reason: `Έγκυρη: το 5 είναι ακέραιος εντός [1..100].` },
+      { id: 2, expr: `Α[2 * i - 1]`, valid: true, reason: `Έγκυρη: 2*5 - 1 = 9, ακέραιος εντός [1..100].` },
+      { id: 3, expr: `Α[0]`, valid: false, reason: `Άκυρη: στη ΓΛΩΣΣΑ η δεικτοδότηση ξεκινά από το 1, όχι από το 0.` },
+      { id: 4, expr: `Α[3.5]`, valid: false, reason: `Άκυρη: ο δείκτης πίνακα πρέπει να είναι ακέραια έκφραση.` },
+      { id: 5, expr: `Α[10 * j]`, valid: false, reason: `Άκυρη: 10*12 = 120 > 100 (υπέρβαση ανώτερου ορίου).` },
+      { id: 6, expr: `Α[i + j]`, valid: true, reason: `Έγκυρη: 5 + 12 = 17, ακέραιος εντός [1..100].` }
+    ];
+
+    let syntaxAnswers = {};
+
+    function answerSyntax(id, choice) {
+      syntaxAnswers[id] = choice;
+      renderSyntaxChecks();
+    }
+
+    function renderSyntaxChecks() {
+      const container = document.getElementById(`syntax-checks`);
+      if (!container) return;
+      let html = ``;
+      SYNTAX_ITEMS.forEach(function(item) {
+        const picked = syntaxAnswers[item.id];
+        let fb = ``;
+        if (picked !== undefined) {
+          const ok = (picked === item.valid);
+          const tagClass = ok ? `tag--success` : `tag--error`;
+          const statusWord = ok ? `Σωστά` : `Λάθος`;
+          fb = `<div style="font-size: 0.875rem; color: var(--on-surface-variant);">` +
+               `<span class="tag ${tagClass}" style="margin-right: var(--space-xs);">${statusWord}</span> ${item.reason}` +
+               `</div>`;
+        }
+        html += `<div class="syntax-item">` +
+                `<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">` +
+                `<code class="mono" style="font-size: 1.05rem; font-weight: 600;">${item.expr}</code>` +
+                `<div class="btn-row">` +
+                `<button type="button" class="btn btn--secondary btn--compact${picked === true ? ` is-selected` : ``}" onclick="answerSyntax(${item.id}, true)">Έγκυρη</button>` +
+                `<button type="button" class="btn btn--secondary btn--compact${picked === false ? ` is-selected` : ``}" onclick="answerSyntax(${item.id}, false)">Άκυρη</button>` +
+                `</div>` +
+                `</div>` +
+                fb +
+                `</div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       SECTION 3: INTERACTIVE SIMULATOR ENGINE
+       ========================================================================= */
+    const PRESET_CODES = {
+      init1000: [
+        `<span class="kw">ΠΡΟΓΡΑΜΜΑ</span> Αρχικοποίηση_1000`,
+        `<span class="kw">ΜΕΤΑΒΛΗΤΕΣ</span>`,
+        `  <span class="kw">ΑΚΕΡΑΙΕΣ</span>: Α[1000], i`,
+        `<span class="kw">ΑΡΧΗ</span>`,
+        `  <span class="kw">ΓΙΑ</span> i <span class="kw">ΑΠΟ</span> 1 <span class="kw">ΜΕΧΡΙ</span> 1000`,
+        `    Α[i] &lt;- i`,
+        `  <span class="kw">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span>`,
+        `<span class="kw">ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</span>`
+      ],
+      initReverse: [
+        `<span class="kw">ΠΡΟΓΡΑΜΜΑ</span> Αντίστροφη_10`,
+        `<span class="kw">ΜΕΤΑΒΛΗΤΕΣ</span>`,
+        `  <span class="kw">ΑΚΕΡΑΙΕΣ</span>: Α[10], i`,
+        `<span class="kw">ΑΡΧΗ</span>`,
+        `  <span class="kw">ΓΙΑ</span> i <span class="kw">ΑΠΟ</span> 1 <span class="kw">ΜΕΧΡΙ</span> 10`,
+        `    Α[i] &lt;- 10 - i + 1`,
+        `  <span class="kw">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span>`,
+        `<span class="kw">ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</span>`
+      ],
+      sumAvg: [
+        `<span class="kw">ΠΡΟΓΡΑΜΜΑ</span> Άθροισμα_ΜΟ`,
+        `<span class="kw">ΜΕΤΑΒΛΗΤΕΣ</span>`,
+        `  <span class="kw">ΑΚΕΡΑΙΕΣ</span>: Α[6], i, Σ`,
+        `  <span class="kw">ΠΡΑΓΜΑΤΙΚΕΣ</span>: ΜΟ`,
+        `<span class="kw">ΑΡΧΗ</span>`,
+        `  Σ &lt;- 0`,
+        `  <span class="kw">ΓΙΑ</span> i <span class="kw">ΑΠΟ</span> 1 <span class="kw">ΜΕΧΡΙ</span> 6`,
+        `    Σ &lt;- Σ + Α[i]`,
+        `  <span class="kw">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span>`,
+        `  ΜΟ &lt;- Σ / 6`,
+        `  <span class="kw">ΓΡΑΨΕ</span> <span class="mono">'Μ.Ο. ='</span>, ΜΟ`,
+        `<span class="kw">ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</span>`
+      ],
+      findMax: [
+        `<span class="kw">ΠΡΟΓΡΑΜΜΑ</span> Εύρεση_Μεγίστου`,
+        `<span class="kw">ΜΕΤΑΒΛΗΤΕΣ</span>`,
+        `  <span class="kw">ΑΚΕΡΑΙΕΣ</span>: Α[6], i, max, pos`,
+        `<span class="kw">ΑΡΧΗ</span>`,
+        `  max &lt;- Α[1]`,
+        `  pos &lt;- 1`,
+        `  <span class="kw">ΓΙΑ</span> i <span class="kw">ΑΠΟ</span> 2 <span class="kw">ΜΕΧΡΙ</span> 6`,
+        `    <span class="kw">ΑΝ</span> Α[i] &gt; max <span class="kw">ΤΟΤΕ</span>`,
+        `      max &lt;- Α[i]`,
+        `      pos &lt;- i`,
+        `    <span class="kw">ΤΕΛΟΣ_ΑΝ</span>`,
+        `  <span class="kw">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span>`,
+        `  <span class="kw">ΓΡΑΨΕ</span> <span class="mono">'Μέγιστο ='</span>, max, <span class="mono">'στη θέση'</span>, pos`,
+        `<span class="kw">ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</span>`
+      ],
+      seqSearch: [
+        `<span class="kw">ΠΡΟΓΡΑΜΜΑ</span> Σειριακή_Αναζήτηση`,
+        `<span class="kw">ΜΕΤΑΒΛΗΤΕΣ</span>`,
+        `  <span class="kw">ΑΚΕΡΑΙΕΣ</span>: Α[8], i, ΚΛΕΙΔΙ`,
+        `  <span class="kw">ΛΟΓΙΚΕΣ</span>: βρέθηκε`,
+        `<span class="kw">ΑΡΧΗ</span>`,
+        `  βρέθηκε &lt;- <span class="kw">ΨΕΥΔΗΣ</span>`,
+        `  i &lt;- 1`,
+        `  <span class="kw">ΟΣΟ</span> i &lt;= 8 <span class="kw">ΚΑΙ ΟΧΙ</span> βρέθηκε <span class="kw">ΕΠΑΝΑΛΑΒΕ</span>`,
+        `    <span class="kw">ΑΝ</span> Α[i] = ΚΛΕΙΔΙ <span class="kw">ΤΟΤΕ</span>`,
+        `      βρέθηκε &lt;- <span class="kw">ΑΛΗΘΗΣ</span>`,
+        `    <span class="kw">ΑΛΛΙΩΣ</span>`,
+        `      i &lt;- i + 1`,
+        `    <span class="kw">ΤΕΛΟΣ_ΑΝ</span>`,
+        `  <span class="kw">ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ</span>`,
+        `  <span class="kw">ΑΝ</span> βρέθηκε <span class="kw">ΤΟΤΕ</span> <span class="kw">ΓΡΑΨΕ</span> <span class="mono">'Βρέθηκε στη θέση'</span>, i`,
+        `<span class="kw">ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ</span>`
+      ]
+    };
+
+    function buildTrace(preset) {
+      const steps = [];
+      if (preset === `init1000`) {
+        let filled = 0;
+        steps.push({
+          line: 4,
+          vars: { i: `—`, filled: 0 },
+          activeIdx: null,
+          msg: `Έναρξη εκτέλεσης. Ο πίνακας Α[1000] έχει δεσμευτεί στη μνήμη χωρίς αρχικές τιμές.`,
+          output: ``
+        });
+        for (let i = 1; i <= 1000; i++) {
+          filled = i;
+          steps.push({
+            line: 6,
+            vars: { i: i, filled: filled },
+            activeIdx: i,
+            msg: `Επανάληψη i = ${i}: Εκχωρείται η τιμή ${i} στη θέση Α[${i}] (Α[${i}] <- ${i}).`,
+            output: ``
+          });
+        }
+        steps.push({
+          line: 8,
+          vars: { i: `Τέλος`, filled: 1000 },
+          activeIdx: 1000,
+          msg: `Ο βρόχος ΓΙΑ ολοκληρώθηκε. Όλες οι 1000 θέσεις (Α[1]=1 έως Α[1000]=1000) αρχικοποιήθηκαν.`,
+          output: ``
+        });
+        return { steps: steps, cols: [`Βήμα`, `i`, `Α[i]`], kind: `1000` };
+      }
+
+      if (preset === `initReverse`) {
+        const arr = Array(10).fill(`—`);
+        steps.push({
+          line: 4,
+          vars: { i: `—` },
+          arr: arr.slice(),
+          activeIdx: null,
+          msg: `Δεσμεύεται πίνακας Α[10] στη μνήμη.`,
+          output: ``
+        });
+        for (let i = 1; i <= 10; i++) {
+          steps.push({
+            line: 5,
+            vars: { i: i },
+            arr: arr.slice(),
+            activeIdx: i,
+            msg: `Έλεγχος βρόχου ΓΙΑ: ο δείκτης παίρνει τιμή i = ${i}.`,
+            output: ``
+          });
+          arr[i - 1] = 10 - i + 1;
+          steps.push({
+            line: 6,
+            vars: { i: i },
+            arr: arr.slice(),
+            activeIdx: i,
+            msg: `Υπολογισμός 10 - ${i} + 1 = ${arr[i - 1]}. Αποθήκευση στο Α[${i}].`,
+            output: ``
+          });
+        }
+        steps.push({
+          line: 8,
+          vars: { i: `Τέλος` },
+          arr: arr.slice(),
+          activeIdx: null,
+          msg: `Ο πίνακας περιέχει πλέον τις τιμές 10, 9, 8, ..., 1.`,
+          output: ``
+        });
+        return { steps: steps, cols: [`Βήμα`, `i`, `Α[i]`], kind: `small` };
+      }
+
+      if (preset === `sumAvg`) {
+        const arr = appState.customArray.slice();
+        let sum = 0;
+        let avg = `—`;
+        steps.push({
+          line: 5,
+          vars: { i: `—`, 'Σ': `—`, 'ΜΟ': `—` },
+          arr: arr.slice(),
+          activeIdx: null,
+          msg: `Έναρξη προγράμματος με δεδομένα πίνακα Α[1..6].`,
+          output: ``
+        });
+        steps.push({
+          line: 6,
+          vars: { i: `—`, 'Σ': 0, 'ΜΟ': `—` },
+          arr: arr.slice(),
+          activeIdx: null,
+          msg: `Αρχικοποίηση αθροιστή Σ <- 0 πριν τον βρόχο.`,
+          output: ``
+        });
+        for (let i = 1; i <= 6; i++) {
+          steps.push({
+            line: 7,
+            vars: { i: i, 'Σ': sum, 'ΜΟ': `—` },
+            arr: arr.slice(),
+            activeIdx: i,
+            msg: `Επανάληψη i = ${i}: προσπέλαση του στοιχείου Α[${i}] = ${arr[i - 1]}.`,
+            output: ``
+          });
+          sum += arr[i - 1];
+          steps.push({
+            line: 8,
+            vars: { i: i, 'Σ': sum, 'ΜΟ': `—` },
+            arr: arr.slice(),
+            activeIdx: i,
+            msg: `Σ <- Σ + Α[${i}] => το άθροισμα γίνεται ${sum}.`,
+            output: ``
+          });
+        }
+        avg = (sum / 6).toFixed(2);
+        steps.push({
+          line: 10,
+          vars: { i: `Τέλος`, 'Σ': sum, 'ΜΟ': avg },
+          arr: arr.slice(),
+          activeIdx: null,
+          msg: `Υπολογισμός μέσου όρου: ΜΟ <- ${sum} / 6 = ${avg}.`,
+          output: ``
+        });
+        steps.push({
+          line: 11,
+          vars: { i: `Τέλος`, 'Σ': sum, 'ΜΟ': avg },
+          arr: arr.slice(),
+          activeIdx: null,
+          msg: `Εκτύπωση αποτελέσματος στην οθόνη.`,
+          output: `Μ.Ο. = ${avg}`
+        });
+        return { steps: steps, cols: [`Βήμα`, `i`, `Α[i]`, `Σ`, `ΜΟ`], kind: `small` };
+      }
+
+      if (preset === `findMax`) {
+        const arr = appState.customArray.slice();
+        let max = arr[0];
+        let pos = 1;
+        steps.push({
+          line: 5,
+          vars: { i: `—`, max: max, pos: `—` },
+          arr: arr.slice(),
+          activeIdx: 1,
+          foundIdx: 1,
+          msg: `Υποθέτουμε αρχικά ότι το μέγιστο είναι το 1ο στοιχείο: max <- Α[1] = ${max}.`,
+          output: ``
+        });
+        steps.push({
+          line: 6,
+          vars: { i: `—`, max: max, pos: pos },
+          arr: arr.slice(),
+          activeIdx: 1,
+          foundIdx: 1,
+          msg: `Αποθηκεύουμε τη θέση του προσωρινού μεγίστου: pos <- 1.`,
+          output: ``
+        });
+        for (let i = 2; i <= 6; i++) {
+          steps.push({
+            line: 8,
+            vars: { i: i, max: max, pos: pos },
+            arr: arr.slice(),
+            activeIdx: i,
+            foundIdx: pos,
+            msg: `Σύγκριση Α[${i}] (${arr[i - 1]}) > max (${max}); -> ${arr[i - 1] > max ? `ΑΛΗΘΗΣ` : `ΨΕΥΔΗΣ`}.`,
+            output: ``
+          });
+          if (arr[i - 1] > max) {
+            max = arr[i - 1];
+            pos = i;
+            steps.push({
+              line: 9,
+              vars: { i: i, max: max, pos: pos },
+              arr: arr.slice(),
+              activeIdx: i,
+              foundIdx: pos,
+              msg: `Νέο μέγιστο! Ενημέρωση max <- ${max} και pos <- ${pos}.`,
+              output: ``
+            });
+          }
+        }
+        steps.push({
+          line: 13,
+          vars: { i: `Τέλος`, max: max, pos: pos },
+          arr: arr.slice(),
+          activeIdx: null,
+          foundIdx: pos,
+          msg: `Ολοκλήρωση αναζήτησης μεγίστου.`,
+          output: `Μέγιστο = ${max} στη θέση ${pos}`
+        });
+        return { steps: steps, cols: [`Βήμα`, `i`, `Α[i]`, `max`, `pos`], kind: `small` };
+      }
+
+      /* seqSearch */
+      const arr = [7, 12, 15, 20, 24, 31, 40, 52];
+      const key = parseInt(appState.searchKey, 10) || 15;
+      let found = false;
+      let i = 1;
+      steps.push({
+        line: 6,
+        vars: { ΚΛΕΙΔΙ: key, i: `—`, βρέθηκε: `ΨΕΥΔΗΣ` },
+        arr: arr.slice(),
+        activeIdx: null,
+        msg: `Αρχικοποίηση σημαίας: βρέθηκε <- ΨΕΥΔΗΣ.`,
+        output: ``
+      });
+      steps.push({
+        line: 7,
+        vars: { ΚΛΕΙΔΙ: key, i: 1, βρέθηκε: `ΨΕΥΔΗΣ` },
+        arr: arr.slice(),
+        activeIdx: 1,
+        msg: `Ξεκινάμε την αναζήτηση από την 1η θέση: i <- 1.`,
+        output: ``
+      });
+      while (i <= 8 && !found) {
+        steps.push({
+          line: 8,
+          vars: { ΚΛΕΙΔΙ: key, i: i, βρέθηκε: `ΨΕΥΔΗΣ` },
+          arr: arr.slice(),
+          activeIdx: i,
+          msg: `Έλεγχος συνθήκης ΟΣΟ: ${i} <= 8 ΚΑΙ ΟΧΙ ΨΕΥΔΗΣ -> ΑΛΗΘΗΣ.`,
+          output: ``
+        });
+        if (arr[i - 1] === key) {
+          found = true;
+          steps.push({
+            line: 10,
+            vars: { ΚΛΕΙΔΙ: key, i: i, βρέθηκε: `ΑΛΗΘΗΣ` },
+            arr: arr.slice(),
+            activeIdx: i,
+            foundIdx: i,
+            msg: `Επιτυχία! Α[${i}] = ${key}. Θέτουμε βρέθηκε <- ΑΛΗΘΗΣ (ο βρόχος θα τερματίσει).`,
+            output: ``
+          });
+        } else {
+          steps.push({
+            line: 12,
+            vars: { ΚΛΕΙΔΙ: key, i: i, βρέθηκε: `ΨΕΥΔΗΣ` },
+            arr: arr.slice(),
+            activeIdx: i,
+            msg: `Το Α[${i}] (${arr[i - 1]}) διαφέρει από ${key}. Αύξηση δείκτη: i <- ${i + 1}.`,
+            output: ``
+          });
+          i++;
+        }
+      }
+      steps.push({
+        line: 15,
+        vars: { ΚΛΕΙΔΙ: key, i: i, βρέθηκε: found ? `ΑΛΗΘΗΣ` : `ΨΕΥΔΗΣ` },
+        arr: arr.slice(),
+        activeIdx: null,
+        foundIdx: found ? i : null,
+        msg: found ? `Έξοδος από τον βρόχο. Το στοιχείο βρέθηκε στη θέση ${i}.` : `Έξοδος από τον βρόχο (i = 9 > 8). Το στοιχείο ${key} δεν υπάρχει στον πίνακα.`,
+        output: found ? `Βρέθηκε στη θέση ${i}` : `(Δεν εκτυπώθηκε: δεν βρέθηκε)`
+      });
+      return { steps: steps, cols: [`Βήμα`, `i`, `Α[i]`, `βρέθηκε`], kind: `small` };
+    }
+
+    let simTraceMeta = { steps: [], cols: [], kind: `small` };
+
+    function selectSimPreset(preset) {
+      stopSimPlay();
+      appState.activePreset = preset;
+      appState.simStepIdx = 0;
+
+      const btns = document.querySelectorAll(`#sim-presets button`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`is-selected`, b.getAttribute(`data-preset`) === preset);
+      });
+
+      renderSimCustomControls();
+      simTraceMeta = buildTrace(preset);
+      simTrace = simTraceMeta.steps;
+
+      const slider = document.getElementById(`sim-step-slider`);
+      if (slider) {
+        slider.max = String(Math.max(0, simTrace.length - 1));
+        slider.value = `0`;
+      }
+      const shortcuts = document.getElementById(`sim-1000-shortcuts`);
+      if (shortcuts) {
+        shortcuts.style.display = (preset === `init1000`) ? `flex` : `none`;
+      }
+      renderSimFrame();
+      persistState();
+    }
+
+    function renderSimCustomControls() {
+      const wrap = document.getElementById(`sim-custom-inputs`);
+      if (!wrap) return;
+      const preset = appState.activePreset;
+      if (preset === `sumAvg` || preset === `findMax`) {
+        wrap.style.display = `block`;
+        let inputsHtml = `<div class="controls-row"><span class="label" style="align-self: center;">ΤΙΜΕΣ ΠΙΝΑΚΑ Α[1..6]:</span>`;
+        for (let idx = 0; idx < 6; idx++) {
+          inputsHtml += `<div class="field-group" style="min-width: 72px;">` +
+                        `<label class="field-label mono" for="sim-arr-in-${idx}">Α[${idx + 1}]</label>` +
+                        `<input type="number" id="sim-arr-in-${idx}" class="input-box input-box--mono" style="width: 76px;" value="${appState.customArray[idx]}" oninput="updateCustomArrayVal(${idx}, this.value)">` +
+                        `</div>`;
+        }
+        inputsHtml += `</div>`;
+        wrap.innerHTML = inputsHtml;
+      } else if (preset === `seqSearch`) {
+        wrap.style.display = `block`;
+        wrap.innerHTML =
+          `<div class="controls-row">` +
+          `<div class="field-group">` +
+          `<label class="field-label" for="sim-search-key">Τιμή προς αναζήτηση (ΚΛΕΙΔΙ)</label>` +
+          `<select id="sim-search-key" class="select-box" onchange="updateSearchKey(this.value)">` +
+          `<option value="7"${appState.searchKey == 7 ? ` selected` : ``}>7 (1η θέση)</option>` +
+          `<option value="15"${appState.searchKey == 15 ? ` selected` : ``}>15 (3η θέση)</option>` +
+          `<option value="31"${appState.searchKey == 31 ? ` selected` : ``}>31 (6η θέση)</option>` +
+          `<option value="52"${appState.searchKey == 52 ? ` selected` : ``}>52 (τελευταία θέση)</option>` +
+          `<option value="99"${appState.searchKey == 99 ? ` selected` : ``}>99 (δεν υπάρχει)</option>` +
+          `</select></div></div>`;
+      } else {
+        wrap.style.display = `none`;
+        wrap.innerHTML = ``;
+      }
+    }
+
+    function updateCustomArrayVal(idx, val) {
+      const parsed = parseInt(val, 10);
+      appState.customArray[idx] = isNaN(parsed) ? 0 : parsed;
+      stopSimPlay();
+      simTraceMeta = buildTrace(appState.activePreset);
+      simTrace = simTraceMeta.steps;
+      appState.simStepIdx = 0;
+      const slider = document.getElementById(`sim-step-slider`);
+      if (slider) {
+        slider.max = String(Math.max(0, simTrace.length - 1));
+        slider.value = `0`;
+      }
+      renderSimFrame();
+      persistState();
+    }
+
+    function updateSearchKey(val) {
+      appState.searchKey = parseInt(val, 10) || 15;
+      selectSimPreset(`seqSearch`);
+    }
+
+    function stepSim(delta) {
+      stopSimPlay();
+      const next = Math.min(simTrace.length - 1, Math.max(0, appState.simStepIdx + delta));
+      appState.simStepIdx = next;
+      const slider = document.getElementById(`sim-step-slider`);
+      if (slider) slider.value = String(next);
+      renderSimFrame();
+    }
+
+    function jumpToSimStep(val) {
+      stopSimPlay();
+      const idx = Math.min(simTrace.length - 1, Math.max(0, parseInt(val, 10) || 0));
+      appState.simStepIdx = idx;
+      renderSimFrame();
+    }
+
+    function jumpToIteration(iter) {
+      stopSimPlay();
+      if (appState.activePreset !== `init1000`) return;
+      const target = Math.min(simTrace.length - 1, Math.max(0, iter));
+      appState.simStepIdx = target;
+      const slider = document.getElementById(`sim-step-slider`);
+      if (slider) slider.value = String(target);
+      renderSimFrame();
+    }
+
+    function resetSim() {
+      stopSimPlay();
+      appState.simStepIdx = 0;
+      const slider = document.getElementById(`sim-step-slider`);
+      if (slider) slider.value = `0`;
+      renderSimFrame();
+    }
+
+    function updateSimSpeed(val) {
+      simSpeed = parseInt(val, 10) || 260;
+      if (simTimer) {
+        stopSimPlay();
+        toggleSimPlay();
+      }
+    }
+
+    function stopSimPlay() {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+      const btn = document.getElementById(`sim-play-btn`);
+      if (btn) {
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>Εκτέλεση</span>`;
+      }
+    }
+
+    function toggleSimPlay() {
+      if (simTimer) {
+        stopSimPlay();
+        return;
+      }
+      if (appState.simStepIdx >= simTrace.length - 1) {
+        appState.simStepIdx = 0;
+      }
+      const btn = document.getElementById(`sim-play-btn`);
+      if (btn) {
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg><span>Παύση</span>`;
+      }
+      const stepIncrement = (appState.activePreset === `init1000` && simSpeed <= 30) ? 10 : 1;
+      simTimer = setInterval(function() {
+        if (appState.simStepIdx >= simTrace.length - 1) {
+          stopSimPlay();
+          return;
+        }
+        appState.simStepIdx = Math.min(simTrace.length - 1, appState.simStepIdx + stepIncrement);
+        const slider = document.getElementById(`sim-step-slider`);
+        if (slider) slider.value = String(appState.simStepIdx);
+        renderSimFrame();
+      }, simSpeed);
+    }
+
+    function renderSimFrame() {
+      const preset = appState.activePreset;
+      const lines = PRESET_CODES[preset] || [];
+      const step = simTrace[appState.simStepIdx] || simTrace[0];
+      if (!step) return;
+
+      /* Update step counter & buttons */
+      const stepLbl = document.getElementById(`sim-step-label`);
+      if (stepLbl) stepLbl.textContent = `${appState.simStepIdx} / ${simTrace.length - 1}`;
+
+      const prevBtn = document.getElementById(`sim-prev-btn`);
+      if (prevBtn) prevBtn.disabled = appState.simStepIdx <= 0;
+      const nextBtn = document.getElementById(`sim-next-btn`);
+      if (nextBtn) nextBtn.disabled = appState.simStepIdx >= simTrace.length - 1;
+
+      /* Render code */
+      const codeEl = document.getElementById(`sim-code`);
+      if (codeEl) {
+        let html = ``;
+        lines.forEach(function(ln, idx) {
+          const lnNum = idx + 1;
+          const cls = (lnNum === step.line) ? `code-line is-executing` : `code-line`;
+          html += `<div class="${cls}"><span class="code-ln">${lnNum}</span><span class="code-text">${ln}</span></div>`;
+        });
+        codeEl.innerHTML = html;
+      }
+
+      /* Explanation */
+      const explainEl = document.getElementById(`sim-explain-text`);
+      if (explainEl) explainEl.textContent = step.msg;
+
+      /* Variables */
+      const varsEl = document.getElementById(`sim-vars`);
+      if (varsEl) {
+        let vHtml = ``;
+        const prevStep = appState.simStepIdx > 0 ? simTrace[appState.simStepIdx - 1] : null;
+        Object.keys(step.vars).forEach(function(k) {
+          const val = step.vars[k];
+          const labelName = (k === `filled`) ? `Αρχικοποιημένα` : k;
+          const changed = prevStep && prevStep.vars[k] !== val;
+          vHtml += `<div class="sim-var-tile${changed ? ` is-changed` : ``}">` +
+                   `<span class="label">${labelName}</span>` +
+                   `<div class="sim-var-val">${k === `filled` ? `${val} / 1000` : val}</div>` +
+                   `</div>`;
+        });
+        varsEl.innerHTML = vHtml;
+      }
+
+      /* Array View */
+      const arrTitle = document.getElementById(`sim-array-title`);
+      const arrView = document.getElementById(`sim-array-view`);
+      if (arrView) {
+        if (simTraceMeta.kind === `1000`) {
+          if (arrTitle) arrTitle.textContent = `ΜΝΗΜΗ ΠΙΝΑΚΑ Α[1000] (ΑΝΑΛΥΤΙΚΟ ΠΑΡΑΘΥΡΟ + ΧΑΡΤΗΣ 1000 ΘΕΣΕΩΝ)`;
+          const filledCount = step.vars.filled || 0;
+          const active = step.activeIdx || 1;
+          const windowIndices = [1, 2];
+          const startW = Math.max(3, Math.min(994, active - 1));
+          for (let w = startW; w <= startW + 3; w++) {
+            if (windowIndices.indexOf(w) === -1 && w < 999) windowIndices.push(w);
+          }
+          if (windowIndices.indexOf(999) === -1) windowIndices.push(999);
+          if (windowIndices.indexOf(1000) === -1) windowIndices.push(1000);
+
+          let stripHtml = `<div class="array-strip" style="margin-bottom: var(--space-md);">`;
+          windowIndices.forEach(function(idx, posInList) {
+            if (posInList > 0 && idx - windowIndices[posInList - 1] > 1) {
+              stripHtml += `<div style="display:flex;align-items:center;padding:0 var(--space-xs);font-family:var(--font-label);color:var(--on-surface-variant);">…</div>`;
+            }
+            const isFilled = idx <= filledCount;
+            const isAct = (idx === step.activeIdx);
+            stripHtml += `<div class="array-cell${isAct ? ` is-active` : ``}" style="cursor:default;">` +
+                         `<span class="array-cell__idx">Α[${idx}]</span>` +
+                         `<span class="array-cell__val">${isFilled ? idx : `—`}</span>` +
+                         `</div>`;
+          });
+          stripHtml += `</div>`;
+
+          /* 1000-cell SVG overview grid: 50 columns x 20 rows = 1000 cells */
+          let rects = ``;
+          const cols = 50;
+          const rows = 20;
+          const cellW = 10;
+          const gap = 2;
+          const stepPx = cellW + gap;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx1 = r * cols + c + 1;
+              let fillToken = `var(--surface-container-high)`;
+              if (idx1 === step.activeIdx) {
+                fillToken = `var(--data-4)`;
+              } else if (idx1 <= filledCount) {
+                fillToken = `var(--data-1)`;
+              }
+              rects += `<rect x="${c * stepPx}" y="${r * stepPx}" width="${cellW}" height="${cellW}" fill="${fillToken}"></rect>`;
+            }
+          }
+          const svgW = cols * stepPx - gap;
+          const svgH = rows * stepPx - gap;
+          const matrixHtml =
+            `<div class="matrix-1000-wrap">` +
+            `<svg class="matrix-1000-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Οπτικοποίηση 1000 θέσεων του πίνακα Α">${rects}</svg>` +
+            `<div class="matrix-legend">` +
+            `<span><span class="swatch swatch--empty"></span>Κενή θέση</span>` +
+            `<span><span class="swatch swatch--filled"></span>Αρχικοποιημένη (Α[i] = i)</span>` +
+            `<span><span class="swatch swatch--active"></span>Τρέχουσα θέση (i = ${step.activeIdx || `—`})</span>` +
+            `</div></div>`;
+          arrView.innerHTML = stripHtml + matrixHtml;
+        } else {
+          if (arrTitle) arrTitle.textContent = `ΘΕΣΕΙΣ ΜΝΗΜΗΣ ΠΙΝΑΚΑ Α[1..${step.arr.length}]`;
+          let stripHtml = `<div class="array-strip">`;
+          for (let i = 1; i <= step.arr.length; i++) {
+            let cls = `array-cell`;
+            if (step.foundIdx === i) cls += ` is-found`;
+            else if (step.activeIdx === i) cls += ` is-active`;
+            stripHtml += `<div class="${cls}" style="cursor:default;">` +
+                         `<span class="array-cell__idx">Α[${i}]</span>` +
+                         `<span class="array-cell__val">${step.arr[i - 1]}</span>` +
+                         `</div>`;
+          }
+          stripHtml += `</div>`;
+          arrView.innerHTML = stripHtml;
+        }
+      }
+
+      /* Output console */
+      const outWrap = document.getElementById(`sim-output-wrap`);
+      const outEl = document.getElementById(`sim-output`);
+      if (outWrap && outEl) {
+        if (step.output) {
+          outWrap.style.display = `block`;
+          outEl.textContent = step.output;
+        } else {
+          outWrap.style.display = `none`;
+        }
+      }
+
+      /* Trace table (last 6 steps up to current) */
+      const headEl = document.getElementById(`sim-trace-head`);
+      const bodyEl = document.getElementById(`sim-trace-body`);
+      if (headEl && bodyEl) {
+        headEl.innerHTML = `<tr>` + simTraceMeta.cols.map(function(c) { return `<th>${c}</th>`; }).join(``) + `</tr>`;
+        const startRow = Math.max(0, appState.simStepIdx - 5);
+        let rowsHtml = ``;
+        for (let sIdx = startRow; sIdx <= appState.simStepIdx; sIdx++) {
+          const st = simTrace[sIdx];
+          const iVal = st.vars.i;
+          const numericI = typeof iVal === `number` ? iVal : null;
+          let arrVal = `—`;
+          if (numericI !== null) {
+            if (simTraceMeta.kind === `1000`) {
+              arrVal = (numericI <= (st.vars.filled || 0)) ? String(numericI) : `—`;
+            } else if (st.arr && numericI >= 1 && numericI <= st.arr.length) {
+              arrVal = String(st.arr[numericI - 1]);
+            }
+          }
+          const isLast = sIdx === appState.simStepIdx;
+          const rowStyle = isLast ? ` style="background-color: var(--primary-container); font-weight: 600;"` : ``;
+          if (preset === `init1000` || preset === `initReverse`) {
+            rowsHtml += `<tr${rowStyle}><td class="mono">${sIdx}</td><td class="mono">${iVal}</td><td class="mono">${arrVal}</td></tr>`;
+          } else if (preset === `sumAvg`) {
+            rowsHtml += `<tr${rowStyle}><td class="mono">${sIdx}</td><td class="mono">${iVal}</td><td class="mono">${arrVal}</td><td class="mono">${st.vars['Σ']}</td><td class="mono">${st.vars['ΜΟ']}</td></tr>`;
+          } else if (preset === `findMax`) {
+            rowsHtml += `<tr${rowStyle}><td class="mono">${sIdx}</td><td class="mono">${iVal}</td><td class="mono">${arrVal}</td><td class="mono">${st.vars.max}</td><td class="mono">${st.vars.pos}</td></tr>`;
+          } else {
+            rowsHtml += `<tr${rowStyle}><td class="mono">${sIdx}</td><td class="mono">${iVal}</td><td class="mono">${arrVal}</td><td class="mono">${st.vars.βρέθηκε}</td></tr>`;
+          }
+        }
+        bodyEl.innerHTML = rowsHtml;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 4: GRADUATED EXERCISES
+       ========================================================================= */
+    function updateProgressUI() {
+      const keys = Object.keys(appState.exercises);
+      let solved = 0;
+      keys.forEach(function(k) {
+        if (appState.exercises[k].correct) solved++;
+      });
+      const kpiVal = document.getElementById(`kpi-progress-val`);
+      if (kpiVal) kpiVal.textContent = `${solved} / ${keys.length}`;
+
+      const sumHead = document.getElementById(`ex-summary-heading`);
+      if (sumHead) sumHead.textContent = `${solved} από ${keys.length} ασκήσεις ολοκληρώθηκαν σωστά`;
+
+      const bar = document.getElementById(`ex-progress-bar`);
+      if (bar) bar.style.width = `${Math.round((solved / keys.length) * 100)}%`;
+    }
+
+    function setExerciseVisualState(exKey, isCorrect, feedbackHtml) {
+      const card = document.getElementById(`card-${exKey}`);
+      const badge = document.getElementById(`badge-${exKey}`);
+      const fb = document.getElementById(`fb-${exKey}`);
+      if (card) {
+        card.classList.remove(`is-correct`, `is-incorrect`);
+        card.classList.add(isCorrect ? `is-correct` : `is-incorrect`);
+      }
+      if (badge) {
+        badge.className = isCorrect ? `tag tag--success` : `tag tag--error`;
+        badge.textContent = isCorrect ? `Ολοκληρώθηκε` : `Χρειάζεται διόρθωση`;
+      }
+      if (fb) fb.innerHTML = feedbackHtml;
+      updateProgressUI();
+    }
+
+    function saveEx1Draft(val) {
+      appState.exercises.ex1.draft = val;
+      persistState();
+    }
+
+    function checkEx1() {
+      const sel = document.querySelector(`input[name="ex1"]:checked`);
+      const val = sel ? sel.value : appState.exercises.ex1.draft;
+      if (!val) {
+        const fb = document.getElementById(`fb-ex1`);
+        if (fb) fb.innerHTML = `<div class="callout callout--warn"><div class="callout-title">Επίλεξε μία απάντηση</div><p class="prose-muted" style="margin:0;">Διάλεξε μία από τις τέσσερις επιλογές πριν τον έλεγχο.</p></div>`;
+        return;
+      }
+      const ok = (val === `b`);
+      appState.exercises.ex1 = { draft: val, answered: true, correct: ok };
+      const msg = ok
+        ? `<div class="callout callout--success"><div class="callout-title">Σωστή απάντηση</div><p class="prose-muted" style="margin:0;">Στη ΓΛΩΣΣΑ η δήλωση <code class="mono">ΑΚΕΡΑΙΕΣ: Κ[50]</code> δεσμεύει 50 ακέραιες θέσεις με δείκτες 1 έως 50.</p></div>`
+        : `<div class="callout callout--error"><div class="callout-title">Λάθος επιλογή</div><p class="prose-muted" style="margin:0;">Θυμήσου: στη ΓΛΩΣΣΑ οι δείκτες ξεκινούν από 1 (όχι 0), τα στοιχεία είναι ομοιογενή και το μέγεθος είναι στατικό.</p></div>`;
+      setExerciseVisualState(`ex1`, ok, msg);
+      persistState();
+    }
+
+    function saveEx2Draft() {
+      const checked = Array.from(document.querySelectorAll(`#ex2-options input:checked`)).map(function(c) { return c.value; });
+      appState.exercises.ex2.draft = checked;
+      persistState();
+    }
+
+    function checkEx2() {
+      const checked = Array.from(document.querySelectorAll(`#ex2-options input:checked`)).map(function(c) { return c.value; }).sort();
+      if (checked.length === 0) {
+        const fb = document.getElementById(`fb-ex2`);
+        if (fb) fb.innerHTML = `<div class="callout callout--warn"><div class="callout-title">Καμία επιλογή</div><p class="prose-muted" style="margin:0;">Επίλεξε τουλάχιστον μία έκφραση από τη λίστα.</p></div>`;
+        return;
+      }
+      const ok = (checked.length === 2 && checked[0] === `1` && checked[1] === `3`);
+      appState.exercises.ex2 = { draft: checked, answered: true, correct: ok };
+      const msg = ok
+        ? `<div class="callout callout--success"><div class="callout-title">Ακριβώς σωστό</div><p class="prose-muted" style="margin:0;">Έγκυρα είναι μόνο τα <code class="mono">Τ[1]</code> και <code class="mono">Τ[3*4] = Τ[12]</code>. Τα <code class="mono">Τ[0]</code>, <code class="mono">Τ[13]</code> και <code class="mono">Τ[2.5]</code> προκαλούν σφάλμα.</p></div>`
+        : `<div class="callout callout--error"><div class="callout-title">Έλεγξε ξανά τα όρια [1..12]</div><p class="prose-muted" style="margin:0;">Για <code class="mono">i = 4</code>, το <code class="mono">3 * i = 12</code> (εντός ορίων), ενώ το <code class="mono">i + 9 = 13</code> (&gt; 12), το <code class="mono">0</code> (&lt; 1) και το <code class="mono">2.5</code> (μη ακέραιο) είναι άκυρα.</p></div>`;
+      setExerciseVisualState(`ex2`, ok, msg);
+      persistState();
+    }
+
+    function saveEx3Draft() {
+      appState.exercises.ex3.draft = [1, 2, 3, 4, 5].map(function(n) {
+        const el = document.getElementById(`ex3-${n}`);
+        return el ? el.value : ``;
+      });
+      persistState();
+    }
+
+    function checkEx3() {
+      const expected = [3, 5, 7, 9, 11];
+      let allFilled = true;
+      let allOk = true;
+      const vals = [];
+      for (let idx = 1; idx <= 5; idx++) {
+        const el = document.getElementById(`ex3-${idx}`);
+        if (!el) continue;
+        const raw = el.value.trim();
+        vals.push(raw);
+        el.classList.remove(`is-valid`, `is-error`);
+        if (raw === ``) {
+          allFilled = false;
+          allOk = false;
+        } else if (parseInt(raw, 10) === expected[idx - 1]) {
+          el.classList.add(`is-valid`);
+        } else {
+          el.classList.add(`is-error`);
+          allOk = false;
+        }
+      }
+      if (!allFilled) {
+        const fb = document.getElementById(`fb-ex3`);
+        if (fb) fb.innerHTML = `<div class="callout callout--warn"><div class="callout-title">Συμπλήρωσε όλα τα κελιά</div><p class="prose-muted" style="margin:0;">Καταχώρισε ακέραια τιμή και στις 5 θέσεις Β[1]..Β[5].</p></div>`;
+        return;
+      }
+      appState.exercises.ex3 = { draft: vals, answered: true, correct: allOk };
+      const msg = allOk
+        ? `<div class="callout callout--success"><div class="callout-title">Άριστα!</div><p class="prose-muted" style="margin:0;">Για i = 1..5, η έκφραση <code class="mono">2*i + 1</code> παράγει τους περιττούς <code class="mono">3, 5, 7, 9, 11</code>.</p></div>`
+        : `<div class="callout callout--error"><div class="callout-title">Υπάρχουν λανθασμένα κελιά</div><p class="prose-muted" style="margin:0;">Υπολόγισε για κάθε i: π.χ. για i = 1 έχουμε <code class="mono">2*1 + 1 = 3</code>, για i = 2 έχουμε <code class="mono">2*2 + 1 = 5</code> κ.ο.κ.</p></div>`;
+      setExerciseVisualState(`ex3`, allOk, msg);
+      persistState();
+    }
+
+    function normalizeGreekCode(str) {
+      return (str || ``)
+        .trim()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/\s+/g, ``)
+        .replace(/←/g, `<-`)
+        .toUpperCase();
+    }
+
+    function saveEx4Draft() {
+      const ids = [`ex4-type`, `ex4-decl`, `ex4-start`, `ex4-end`, `ex4-assign`];
+      appState.exercises.ex4.draft = ids.map(function(id) {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      });
+      persistState();
+    }
+
+    function checkEx4() {
+      const tEl = document.getElementById(`ex4-type`);
+      const dEl = document.getElementById(`ex4-decl`);
+      const sEl = document.getElementById(`ex4-start`);
+      const eEl = document.getElementById(`ex4-end`);
+      const aEl = document.getElementById(`ex4-assign`);
+      if (!tEl || !dEl || !sEl || !eEl || !aEl) return;
+
+      const t = normalizeGreekCode(tEl.value);
+      const d = normalizeGreekCode(dEl.value);
+      const s = sEl.value.trim();
+      const e = eEl.value.trim();
+      const a = normalizeGreekCode(aEl.value);
+
+      const okType = (t === `ΑΚΕΡΑΙΕΣ`);
+      const okDecl = (d === `Α[1000]` || d === `A[1000]`);
+      const okStart = (s === `1`);
+      const okEnd = (e === `1000`);
+      const aNorm = a.replace(/A/g, `Α`).replace(/I/g, `Ι`);
+      const okAssign = (aNorm === `Α[Ι]<-Ι`);
+
+      tEl.classList.toggle(`is-valid`, okType); tEl.classList.toggle(`is-error`, !okType);
+      dEl.classList.toggle(`is-valid`, okDecl); dEl.classList.toggle(`is-error`, !okDecl);
+      sEl.classList.toggle(`is-valid`, okStart); sEl.classList.toggle(`is-error`, !okStart);
+      eEl.classList.toggle(`is-valid`, okEnd); eEl.classList.toggle(`is-error`, !okEnd);
+      aEl.classList.toggle(`is-valid`, okAssign); aEl.classList.toggle(`is-error`, !okAssign);
+
+      const allOk = okType && okDecl && okStart && okEnd && okAssign;
+      appState.exercises.ex4 = {
+        draft: [tEl.value, dEl.value, sEl.value, eEl.value, aEl.value],
+        answered: true,
+        correct: allOk
+      };
+
+      const msg = allOk
+        ? `<div class="callout callout--success"><div class="callout-title">Επιτυχής επαλήθευση προγράμματος 1000 θέσεων!</div><p class="prose-muted" style="margin:0;">Δοκιμαστική εκτέλεση: <code class="mono">Α[1] = 1</code>, <code class="mono">Α[2] = 2</code>, ..., <code class="mono">Α[500] = 500</code>, ..., <code class="mono">Α[1000] = 1000</code> (σύνολο 1000 θέσεις).</p></div>`
+        : `<div class="callout callout--error"><div class="callout-title">Υπάρχουν ελλείψεις ή σφάλματα σύνταξης</div><p class="prose-muted" style="margin:0;">Έλεγξε τα κοκκινισμένα πεδία: τύπος <code class="mono">ΑΚΕΡΑΙΕΣ</code>, δήλωση <code class="mono">Α[1000]</code>, όρια από <code class="mono">1</code> μέχρι <code class="mono">1000</code>, και εκχώρηση <code class="mono">Α[i] &lt;- i</code>.</p></div>`;
+      setExerciseVisualState(`ex4`, allOk, msg);
+      persistState();
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = (el.style.display === `none`) ? `grid` : `none`;
+    }
+
+    function load1000InSimulator() {
+      selectSimPreset(`init1000`);
+      const simEl = document.getElementById(`simulator`);
+      if (simEl) simEl.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function saveEx5Draft() {
+      const ids = [`ex5-1`, `ex5-500`, `ex5-1000`];
+      appState.exercises.ex5.draft = ids.map(function(id) {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      });
+      persistState();
+    }
+
+    function checkEx5() {
+      const e1 = document.getElementById(`ex5-1`);
+      const e500 = document.getElementById(`ex5-500`);
+      const e1000 = document.getElementById(`ex5-1000`);
+      if (!e1 || !e500 || !e1000) return;
+
+      const v1 = e1.value.trim();
+      const v500 = e500.value.trim();
+      const v1000 = e1000.value.trim();
+      if (!v1 || !v500 || !v1000) {
+        const fb = document.getElementById(`fb-ex5`);
+        if (fb) fb.innerHTML = `<div class="callout callout--warn"><div class="callout-title">Συμπλήρωσε και τα 3 πεδία</div><p class="prose-muted" style="margin:0;">Υπολόγισε τις τιμές για Α[1], Α[500] και Α[1000].</p></div>`;
+        return;
+      }
+      const ok1 = parseInt(v1, 10) === 1000;
+      const ok500 = parseInt(v500, 10) === 501;
+      const ok1000 = parseInt(v1000, 10) === 1;
+      e1.classList.toggle(`is-valid`, ok1); e1.classList.toggle(`is-error`, !ok1);
+      e500.classList.toggle(`is-valid`, ok500); e500.classList.toggle(`is-error`, !ok500);
+      e1000.classList.toggle(`is-valid`, ok1000); e1000.classList.toggle(`is-error`, !ok1000);
+
+      const allOk = ok1 && ok500 && ok1000;
+      appState.exercises.ex5 = { draft: [v1, v500, v1000], answered: true, correct: allOk };
+      const msg = allOk
+        ? `<div class="callout callout--success"><div class="callout-title">Σωστά!</div><p class="prose-muted" style="margin:0;"><code class="mono">Α[1] = 1001 - 1 = 1000</code>, <code class="mono">Α[500] = 1001 - 500 = 501</code>, <code class="mono">Α[1000] = 1001 - 1000 = 1</code>.</p></div>`
+        : `<div class="callout callout--error"><div class="callout-title">Έλεγξε την αντικατάσταση του i</div><p class="prose-muted" style="margin:0;">Αντικατέστησε το i στον τύπο <code class="mono">1001 - i</code> για i = 1, i = 500 και i = 1000.</p></div>`;
+      setExerciseVisualState(`ex5`, allOk, msg);
+      persistState();
+    }
+
+    function saveEx6Draft() {
+      const checked = Array.from(document.querySelectorAll(`#ex6-options input:checked`)).map(function(c) { return c.value; });
+      appState.exercises.ex6.draft = checked;
+      persistState();
+    }
+
+    function checkEx6() {
+      const checked = Array.from(document.querySelectorAll(`#ex6-options input:checked`)).map(function(c) { return c.value; }).sort();
+      if (checked.length === 0) {
+        const fb = document.getElementById(`fb-ex6`);
+        if (fb) fb.innerHTML = `<div class="callout callout--warn"><div class="callout-title">Επίλεξε τα σφάλματα</div><p class="prose-muted" style="margin:0;">Σημείωσε τις 2 προτάσεις που περιγράφουν πραγματικά σφάλματα.</p></div>`;
+        return;
+      }
+      const ok = (checked.length === 2 && checked[0] === `1` && checked[1] === `2`);
+      appState.exercises.ex6 = { draft: checked, answered: true, correct: ok };
+      const msg = ok
+        ? `<div class="callout callout--success"><div class="callout-title">Πολύ σωστή διάγνωση!</div><p class="prose-muted" style="margin:0;">Η αρχικοποίηση <code class="mono">max &lt;- 0</code> είναι λογικό σφάλμα για αρνητικά δεδομένα (πρέπει <code class="mono">max &lt;- Θ[1]</code>) και το <code class="mono">ΜΕΧΡΙ 101</code> είναι σφάλμα χρόνου εκτέλεσης εκτός ορίων (πρέπει <code class="mono">ΑΠΟ 2 ΜΕΧΡΙ 100</code>).</p></div>`
+        : `<div class="callout callout--error"><div class="callout-title">Επανεξέτασε τις γραμμές 1 και 2</div><p class="prose-muted" style="margin:0;">Τα 2 σφάλματα βρίσκονται στην αρχικοποίηση του <code class="mono">max</code> (αν όλες οι τιμές είναι αρνητικές θα επιστραφεί λάθος τιμή 0) και στο ανώτερο όριο <code class="mono">101</code> (ο πίνακας έχει 100 θέσεις).</p></div>`;
+      setExerciseVisualState(`ex6`, ok, msg);
+      persistState();
+    }
+
+    function resetAllExercises(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Κλικ ξανά για επιβεβαίωση`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Επαναφορά Ασκήσεων`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Επαναφορά Ασκήσεων`;
+      }
+
+      appState.exercises = JSON.parse(JSON.stringify(DEFAULT_STATE.exercises));
+      restoreExercisesUI();
+      persistState();
+    }
+
+    function restoreExercisesUI() {
+      /* Reset inputs */
+      document.querySelectorAll(`input[name="ex1"]`).forEach(function(r) {
+        r.checked = (r.value === appState.exercises.ex1.draft);
+      });
+      document.querySelectorAll(`#ex2-options input`).forEach(function(c) {
+        c.checked = (appState.exercises.ex2.draft || []).indexOf(c.value) !== -1;
+      });
+      [1, 2, 3, 4, 5].forEach(function(n, idx) {
+        const el = document.getElementById(`ex3-${n}`);
+        if (el) {
+          el.value = (appState.exercises.ex3.draft || [])[idx] || ``;
+          el.classList.remove(`is-valid`, `is-error`);
+        }
+      });
+      const ex4Ids = [`ex4-type`, `ex4-decl`, `ex4-start`, `ex4-end`, `ex4-assign`];
+      ex4Ids.forEach(function(id, idx) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = (appState.exercises.ex4.draft || [])[idx] || ``;
+          el.classList.remove(`is-valid`, `is-error`);
+        }
+      });
+      const ex5Ids = [`ex5-1`, `ex5-500`, `ex5-1000`];
+      ex5Ids.forEach(function(id, idx) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = (appState.exercises.ex5.draft || [])[idx] || ``;
+          el.classList.remove(`is-valid`, `is-error`);
+        }
+      });
+      document.querySelectorAll(`#ex6-options input`).forEach(function(c) {
+        c.checked = (appState.exercises.ex6.draft || []).indexOf(c.value) !== -1;
+      });
+
+      /* Clear visual cards if unanswered, or re-evaluate if answered */
+      [`ex1`, `ex2`, `ex3`, `ex4`, `ex5`, `ex6`].forEach(function(key) {
+        const card = document.getElementById(`card-${key}`);
+        const badge = document.getElementById(`badge-${key}`);
+        const fb = document.getElementById(`fb-${key}`);
+        if (!appState.exercises[key].answered) {
+          if (card) card.classList.remove(`is-correct`, `is-incorrect`);
+          if (badge) { badge.className = `tag`; badge.textContent = `Εκκρεμεί`; }
+          if (fb) fb.innerHTML = ``;
+        }
+      });
+      if (appState.exercises.ex1.answered) checkEx1();
+      if (appState.exercises.ex2.answered) checkEx2();
+      if (appState.exercises.ex3.answered) checkEx3();
+      if (appState.exercises.ex4.answered) checkEx4();
+      if (appState.exercises.ex5.answered) checkEx5();
+      if (appState.exercises.ex6.answered) checkEx6();
+      updateProgressUI();
+    }
+
+    function exportProgress() {
+      const keys = Object.keys(appState.exercises);
+      let solved = 0;
+      const lines = [
+        `ΑΕΠΠ Γ' ΛΥΚΕΙΟΥ - ΑΝΑΦΟΡΑ ΕΞΑΣΚΗΣΗΣ ΣΤΟΥΣ ΜΟΝΟΔΙΑΣΤΑΤΟΥΣ ΠΙΝΑΚΕΣ`,
+        `===================================================================`,
+        ``
+      ];
+      keys.forEach(function(k, idx) {
+        const st = appState.exercises[k];
+        if (st.correct) solved++;
+        lines.push(`Άσκηση ${idx + 1}: ${st.correct ? `ΣΩΣΤΗ` : (st.answered ? `ΛΑΝΘΑΣΜΕΝΗ` : `ΕΚΚΡΕΜΕΙ`)}`);
+      });
+      lines.push(``);
+      lines.push(`Σύνολο επιτυχίας: ${solved} / ${keys.length}`);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `aepp-pinakes-proodos.txt`
+        });
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            if (!appState.exercises) {
+              appState.exercises = JSON.parse(JSON.stringify(DEFAULT_STATE.exercises));
+            }
+          }
+        } catch (e) {
+          /* Fall back to default state */
+        }
+      }
+
+      /* Sync Anatomy controls */
+      const anatTypeEl = document.getElementById(`anat-type`);
+      if (anatTypeEl) anatTypeEl.value = appState.anatomyType;
+      const anatSliderEl = document.getElementById(`anat-size-slider`);
+      if (anatSliderEl) anatSliderEl.value = String(appState.anatomySize);
+      const anatNumEl = document.getElementById(`anat-size-num`);
+      if (anatNumEl) anatNumEl.value = String(appState.anatomySize);
+      const anatProbeEl = document.getElementById(`anat-probe-idx`);
+      if (anatProbeEl) anatProbeEl.value = String(appState.anatomySelectedIdx);
+
+      renderAnatomy(appState.anatomySelectedIdx, false);
+      renderSyntaxChecks();
+
+      /* Initialize Simulator */
+      const savedStep = appState.simStepIdx || 0;
+      selectSimPreset(appState.activePreset || `init1000`);
+      if (savedStep > 0 && savedStep < simTrace.length) {
+        appState.simStepIdx = savedStep;
+        const slider = document.getElementById(`sim-step-slider`);
+        if (slider) slider.value = String(savedStep);
+        renderSimFrame();
+      }
+
+      /* Restore Exercises */
+      restoreExercisesUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
